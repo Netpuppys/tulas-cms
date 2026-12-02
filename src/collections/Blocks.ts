@@ -1,5 +1,6 @@
 import type { Block, Field } from 'payload'
 import { EXPERIMENTAL_TableFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
+import { IMAGE_UPLOAD_HINT } from '../lib/uploadRules'
 
 /**
  * Rebuilt to match the REAL prop shapes destructured in
@@ -54,7 +55,7 @@ export const HeroBlock: Block = {
       type: 'upload',
       relationTo: 'media',
       label: 'Background image upload',
-      admin: { description: 'Upload a hero background photo — only used if the Background image URL above is empty.' },
+      admin: { description: `Upload a hero background photo — only used if the Background image URL above is empty. ${IMAGE_UPLOAD_HINT}` },
     },
     {
       name: 'chips',
@@ -124,7 +125,7 @@ export const OverviewBlock: Block = {
           name: 'image',
           type: 'upload',
           relationTo: 'media',
-          admin: { description: 'Optional photo upload — only used if the Photo URL above is empty.' },
+          admin: { description: `Optional photo upload — only used if the Photo URL above is empty. ${IMAGE_UPLOAD_HINT}` },
         },
       ],
     },
@@ -205,7 +206,7 @@ export const AISectionBlock: Block = {
           name: 'photo',
           type: 'upload',
           relationTo: 'media',
-          admin: { description: 'Optional real photo upload — only used if the Photo URL above is empty' },
+          admin: { description: `Optional real photo upload — only used if the Photo URL above is empty. ${IMAGE_UPLOAD_HINT}` },
         },
       ],
     },

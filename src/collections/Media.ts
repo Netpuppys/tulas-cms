@@ -2,6 +2,14 @@ import type { CollectionConfig, Endpoint, PayloadRequest, Where } from 'payload'
 import { APIError } from 'payload'
 import { getTranslation } from '@payloadcms/translations'
 import { status as httpStatus } from 'http-status'
+import {
+  ALLOWED_UPLOAD_MIME_TYPES,
+  PDF_MIME,
+  UPLOAD_RULES_TEXT,
+  WEBP_MIME,
+  getUploadRejection,
+  sniffAllowedMimeType,
+} from '../lib/uploadRules'
 
 // --- Why deleting even ONE image can 500 the public website ---------------
 // Payload wraps every delete in a MongoDB transaction/session, opened
@@ -133,13 +141,43 @@ const MAX_BULK_DELETE = 4
 // delete query match nothing once a batch is rejected.
 const NO_MATCH_ID = '000000000000000000000000'
 
-// Payload only supports one global upload size ceiling (set on buildConfig,
-// not per-collection) — this hook adds the actual rule on top of it: every
-// non-PDF upload is capped at 2MB, PDFs are exempt (still bounded by the
-// global ceiling set in payload.config.ts). `data.filesize`/`data.mimeType`
-// are populated by Payload's own upload handling before beforeValidate
-// runs, so they're already reliable here.
-const MAX_NON_PDF_BYTES = 2 * 1024 * 1024
+// --- Upload rules: WebP images (2MB max) + PDFs only ----------------------
+// The rules themselves live in src/lib/uploadRules.ts, shared with the
+// admin panel's in-browser guard (src/components/UploadGuardProvider.tsx),
+// which already rejects bad files with a toast before anything is sent.
+// This is the server-side gate behind it, for anything that bypasses the
+// admin UI (API calls, scripts, a stale browser tab).
+//
+// Runs from beforeOperation - i.e. BEFORE Payload's own `upload.mimeTypes`
+// check below (which only produces a terse "Invalid MIME type: image/jpeg.")
+// and before an upload-concurrency slot is taken, so a rejected file never
+// holds a slot. It only looks at `req.file`, the newly uploaded file: edits
+// to existing docs (alt text etc.) carry no file and are never blocked, even
+// for legacy JPG/PNG images or ones over 2MB uploaded before this rule.
+//
+// The type comes from the file's actual bytes, not its name or the
+// browser-reported type, so a JPG renamed to .webp is still rejected.
+function assertAllowedUpload(req: PayloadRequest) {
+  const file = req.file
+  if (!file) return
+  let type = file.mimetype
+  // `data` is empty only if Payload streamed the file to a temp file
+  // instead; in that case fall through to Payload's own byte check
+  // (upload.mimeTypes), which reads temp files itself.
+  if (file.data && file.data.length > 0) {
+    const sniffed = sniffAllowedMimeType(file.data)
+    if (sniffed) {
+      type = sniffed
+    } else if (type === WEBP_MIME || type === PDF_MIME) {
+      throw new APIError(
+        `"${file.name}" is not a real ${type === WEBP_MIME ? 'WebP image' : 'PDF'} — its contents are a different format (it was probably just renamed). ${UPLOAD_RULES_TEXT}`,
+        400,
+      )
+    }
+  }
+  const rejection = getUploadRejection({ name: file.name, type, size: file.size })
+  if (rejection) throw new APIError(rejection, 400)
+}
 
 // --- Auto-fill alt text instead of blocking the save ---------------------
 // `alt` is `required: true` below (it should be — screen readers and SEO
@@ -189,10 +227,10 @@ function humanizeFilename(filename?: string): string {
 // State has to live in MongoDB (not in-process memory) because each
 // concurrent request can be a completely separate serverless instance with
 // no shared memory. Each acquired slot is its own document with a short
-// TTL, so if a request fails before it can release its slot (e.g. the
-// 2MB-limit rejection below, which doesn't reach the release step), that
-// slot expires and frees itself automatically within a minute — this can
-// never permanently lock uploads out, only slow bursts down.
+// TTL, so if a request fails before it can release its slot (e.g. a
+// validation error, which doesn't reach the release step), that slot
+// expires and frees itself automatically within a minute — this can never
+// permanently lock uploads out, only slow bursts down.
 const MAX_CONCURRENT_UPLOADS = 3
 // Lowered from 60s/45s: on the old M0 cluster these were sized to smooth
 // out a burst of 15-20 parallel uploads. Now on M10 that burst is no longer
@@ -267,6 +305,9 @@ async function releaseUploadSlot(db: any, lockId: unknown) {
 
 export const Media: CollectionConfig = {
   slug: 'media',
+  admin: {
+    description: UPLOAD_RULES_TEXT,
+  },
   access: {
     read: () => true,
   },
@@ -276,8 +317,29 @@ export const Media: CollectionConfig = {
       type: 'text',
       required: true,
     },
+    // Overrides the validator Payload attaches to its built-in `mimeType`
+    // field when `upload.mimeTypes` is set. Payload's version re-checks the
+    // STORED type on every save, which would make every legacy JPG/PNG/SVG
+    // doc (uploaded before the WebP-only rule) impossible to edit — even
+    // just fixing its alt text. This one only checks when a new file is
+    // actually being uploaded. (Payload merges a field declared here with
+    // its own built-in field of the same name; only `validate` changes.)
+    {
+      name: 'mimeType',
+      type: 'text',
+      validate: (value: string | null | undefined, { req }: { req: PayloadRequest }) => {
+        if (!req?.file) return true
+        return value && ALLOWED_UPLOAD_MIME_TYPES.includes(value)
+          ? true
+          : `Invalid file type: '${value || 'unknown'}'. ${UPLOAD_RULES_TEXT}`
+      },
+    },
   ],
   upload: {
+    // Only WebP images and PDFs (see src/lib/uploadRules.ts). Besides the
+    // server-side byte check, this also makes the admin's file picker show
+    // only .webp/.pdf files. Existing docs of other types are unaffected.
+    mimeTypes: ALLOWED_UPLOAD_MIME_TYPES,
     // NOTE: `allowRestrictedFileTypes` used to be set here to let the
     // course "Fee Table" block upload .html files through this collection.
     // That design was replaced (see FeeHtmlPickerField.tsx / Blocks.ts) -
@@ -326,6 +388,11 @@ export const Media: CollectionConfig = {
   hooks: {
     beforeOperation: [
       async ({ operation, args, req }) => {
+        if (operation === 'create' || operation === 'update') {
+          // Throws (400, with an editor-friendly message) for a disallowed
+          // new file. Deliberately before the slot is acquired below.
+          assertAllowedUpload(req)
+        }
         if (operation === 'create') {
           // THE BUG: this used to await acquireUploadSlot() with nothing
           // catching a failure. acquireUploadSlot only ever fails in two
@@ -382,17 +449,11 @@ export const Media: CollectionConfig = {
         }
         return data
       },
-      ({ data }) => {
-        const isPdf = data?.mimeType === 'application/pdf'
-        if (!isPdf && typeof data?.filesize === 'number' && data.filesize > MAX_NON_PDF_BYTES) {
-          const sizeMb = (data.filesize / (1024 * 1024)).toFixed(2)
-          throw new APIError(
-            `File is too large (${sizeMb}MB). Non-PDF uploads are limited to 2MB — only PDFs are exempt from this limit.`,
-            400,
-          )
-        }
-        return data
-      },
+      // (The 2MB size check that used to live here moved into
+      // assertAllowedUpload above. It read `data.filesize`, which Payload
+      // also fills in from the STORED doc on a plain edit - so any existing
+      // image over 2MB could no longer be edited at all, not even its alt
+      // text.)
     ],
     afterOperation: [
       async ({ operation, req, result }) => {

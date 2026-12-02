@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { IMAGE_UPLOAD_HINT } from '../lib/uploadRules'
 
 // Individual placed-student records powering the /placement page's
 // per-course sections (top of page previews + the /placement/<course> inner
@@ -37,7 +38,7 @@ export const Placements: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'Photo upload',
-      admin: { description: 'Only used if the Photo URL above is empty.' },
+      admin: { description: `Only used if the Photo URL above is empty. ${IMAGE_UPLOAD_HINT}` },
     },
     {
       name: 'course',
@@ -69,7 +70,7 @@ export const Placements: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'Company Logo upload',
-      admin: { description: 'Only used if the Company Logo URL above is empty.' },
+      admin: { description: `Only used if the Company Logo URL above is empty. ${IMAGE_UPLOAD_HINT}` },
     },
     { name: 'package', type: 'text', required: false, admin: { description: 'e.g. "44 LPA"' } },
     { name: 'designation', type: 'text', admin: { description: 'e.g. "Software Dev Engineer". Optional.' } },

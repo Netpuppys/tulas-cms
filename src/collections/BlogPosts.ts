@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { EXPERIMENTAL_TableFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
+import { IMAGE_UPLOAD_HINT } from '../lib/uploadRules'
 
 // Replaces the old standalone blog stack (tulas-blog-backend / Express +
 // Prisma + a custom Vite admin at blog.tulas.edu.in).
@@ -69,7 +70,7 @@ export const BlogPosts: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'Banner Image upload',
-      admin: { description: 'Only used if the Banner Image URL above is empty.' },
+      admin: { description: `Only used if the Banner Image URL above is empty. ${IMAGE_UPLOAD_HINT}` },
     },
     {
       name: 'body',

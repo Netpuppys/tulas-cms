@@ -1,6 +1,7 @@
 import type { CollectionConfig, SelectFieldSingleValidation } from 'payload'
 import { select } from 'payload/shared'
 import { SCHOOL_OPTIONS } from '../lib/schools'
+import { IMAGE_UPLOAD_HINT } from '../lib/uploadRules'
 
 const isSchoolEvent = (doc?: { school?: unknown; course?: unknown }) =>
   Boolean(doc?.school) || (Array.isArray(doc?.course) && doc.course.length > 0)
@@ -131,7 +132,7 @@ export const Events: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'Image upload',
-      admin: { description: 'Only used if the Image URL above is empty.' },
+      admin: { description: `Only used if the Image URL above is empty. ${IMAGE_UPLOAD_HINT}` },
     },
     {
       name: 'link',

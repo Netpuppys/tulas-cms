@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { IMAGE_UPLOAD_HINT } from '../lib/uploadRules'
 
 // Fully separate from the `placements` collection — these are curated,
 // hero-only spotlight cards for the sliding banner at the top of /placement.
@@ -34,7 +35,7 @@ export const PlacementHero: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'Photo upload',
-      admin: { description: 'Only used if the Photo URL above is empty.' },
+      admin: { description: `Only used if the Photo URL above is empty. ${IMAGE_UPLOAD_HINT}` },
     },
     {
       name: 'content',
@@ -56,7 +57,7 @@ export const PlacementHero: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'Company Logo upload',
-      admin: { description: 'Only used if the Company Logo URL above is empty.' },
+      admin: { description: `Only used if the Company Logo URL above is empty. ${IMAGE_UPLOAD_HINT}` },
     },
     {
       name: 'order',

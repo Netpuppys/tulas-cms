@@ -20,6 +20,7 @@ import { Events } from './collections/Events'
 import { BlogPosts } from './collections/BlogPosts'
 import { HomeIntro } from './globals/HomeIntro'
 import { deleteUnusedMediaEndpoint, listUnusedMediaEndpoint } from './endpoints/unusedMedia'
+import { MAX_UPLOAD_BYTES } from './lib/uploadRules'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -45,6 +46,9 @@ admin: {
       Logo: '/components/AdminLogo#default',
       Icon: '/components/AdminLogo#default',
     },
+    // Rejects non-WebP images / images over 2MB in the browser, with a
+    // toast, before they're uploaded - see the component for details.
+    providers: ['/components/UploadGuardProvider#default'],
   },
   importMap: {
     baseDir: path.resolve(dirname),
@@ -109,7 +113,9 @@ admin: {
 
   upload: {
     limits: {
-      fileSize: 20 * 1024 * 1024, // 20MB
+      // 20MB ceiling for any upload (in practice: PDFs). Images are further
+      // limited to WebP, 2MB max - see src/lib/uploadRules.ts.
+      fileSize: MAX_UPLOAD_BYTES,
     },
   },
   plugins: [

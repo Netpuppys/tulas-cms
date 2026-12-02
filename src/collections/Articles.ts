@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { IMAGE_UPLOAD_HINT } from '../lib/uploadRules'
 
 // Powers the /media "DevBhoomi Times" news page on tulas_rev. Three articles
 // at a time can be promoted into the hero mosaic (one Large + two Small)
@@ -59,7 +60,7 @@ export const Articles: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'Photo upload',
-      admin: { description: 'Only used if the Photo URL above is empty.' },
+      admin: { description: `Only used if the Photo URL above is empty. ${IMAGE_UPLOAD_HINT}` },
     },
     {
       name: 'ShortSummary',
@@ -93,7 +94,7 @@ export const Articles: CollectionConfig = {
           type: 'upload',
           relationTo: 'media',
           label: 'Photo upload',
-          admin: { description: 'Only used if the Photo URL above is empty.' },
+          admin: { description: `Only used if the Photo URL above is empty. ${IMAGE_UPLOAD_HINT}` },
         },
         { name: 'caption', type: 'text' },
       ],
@@ -118,7 +119,7 @@ export const Articles: CollectionConfig = {
           type: 'upload',
           relationTo: 'media',
           label: 'Photo upload',
-          admin: { description: 'Only used if the Photo URL above is empty.' },
+          admin: { description: `Only used if the Photo URL above is empty. ${IMAGE_UPLOAD_HINT}` },
         },
         { name: 'caption', type: 'text' },
       ],
@@ -176,7 +177,7 @@ export const Articles: CollectionConfig = {
           type: 'upload',
           relationTo: 'media',
           label: 'Photo upload',
-          admin: { description: 'Only used if the Photo URL above is empty. Falls back to this article\'s own photo if both are empty.' },
+          admin: { description: `Only used if the Photo URL above is empty. Falls back to this article's own photo if both are empty. ${IMAGE_UPLOAD_HINT}` },
         },
         {
           name: 'link',

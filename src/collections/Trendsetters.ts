@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { IMAGE_UPLOAD_HINT } from '../lib/uploadRules'
 
 // The "Our Trendsetters" section on /placement — students who received
 // offers from *multiple* companies, shown as a stack of logo+package rows
@@ -34,7 +35,7 @@ export const Trendsetters: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'Photo upload',
-      admin: { description: 'Only used if the Photo URL above is empty.' },
+      admin: { description: `Only used if the Photo URL above is empty. ${IMAGE_UPLOAD_HINT}` },
     },
     {
       name: 'program',
@@ -67,7 +68,7 @@ export const Trendsetters: CollectionConfig = {
           type: 'upload',
           relationTo: 'media',
           label: 'Company Logo upload',
-          admin: { description: 'Only used if the Company Logo URL above is empty.' },
+          admin: { description: `Only used if the Company Logo URL above is empty. ${IMAGE_UPLOAD_HINT}` },
         },
         { name: 'package', type: 'text', admin: { description: 'e.g. "12 LPA"' } },
       ],

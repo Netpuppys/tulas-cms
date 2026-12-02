@@ -55,7 +55,9 @@ export default function FeeHtmlPickerField() {
         contents are copied into the box below immediately — nothing is uploaded or stored as a
         separate file. Re-choose the file any time the fees change, then save the page as normal.
       </p>
-      <input type="file" accept=".html,.htm,text/html" onChange={handleFile} />
+      {/* Opts out of the admin-wide Media upload guard (UploadGuardProvider):
+          this .html file is only read here in the browser, never uploaded. */}
+      <input type="file" accept=".html,.htm,text/html" onChange={handleFile} data-upload-guard="off" />
       {fileName && (
         <p style={{ fontSize: 13, marginTop: 6, marginBottom: 0 }}>
           Loaded <strong>{fileName}</strong> ({(value || '').length.toLocaleString()} characters).

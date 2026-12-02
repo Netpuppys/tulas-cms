@@ -171,6 +171,8 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Images must be WebP (.webp) and 2 MB or smaller. PDF files are also accepted. Other formats (JPG, PNG, SVG, etc.) are rejected — convert them to WebP first.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
@@ -295,7 +297,7 @@ export interface Course {
              */
             image?: string | null;
             /**
-             * Upload a hero background photo — only used if the Background image URL above is empty.
+             * Upload a hero background photo — only used if the Background image URL above is empty. Images must be WebP (.webp), 2 MB max.
              */
             photo?: (string | null) | Media;
             chips?:
@@ -351,7 +353,7 @@ export interface Course {
                */
               imageUrl?: string | null;
               /**
-               * Optional photo upload — only used if the Photo URL above is empty.
+               * Optional photo upload — only used if the Photo URL above is empty. Images must be WebP (.webp), 2 MB max.
                */
               image?: (string | null) | Media;
             };
@@ -417,7 +419,7 @@ export interface Course {
               url?: string | null;
               alt?: string | null;
               /**
-               * Optional real photo upload — only used if the Photo URL above is empty
+               * Optional real photo upload — only used if the Photo URL above is empty. Images must be WebP (.webp), 2 MB max.
                */
               photo?: (string | null) | Media;
             };
@@ -716,7 +718,7 @@ export interface Event {
    */
   imageUrl?: string | null;
   /**
-   * Only used if the Image URL above is empty.
+   * Only used if the Image URL above is empty. Images must be WebP (.webp), 2 MB max.
    */
   image?: (string | null) | Media;
   /**
@@ -810,7 +812,7 @@ export interface Article {
    */
   imageUrl?: string | null;
   /**
-   * Only used if the Photo URL above is empty.
+   * Only used if the Photo URL above is empty. Images must be WebP (.webp), 2 MB max.
    */
   image?: (string | null) | Media;
   /**
@@ -845,7 +847,7 @@ export interface Article {
          */
         imageUrl?: string | null;
         /**
-         * Only used if the Photo URL above is empty.
+         * Only used if the Photo URL above is empty. Images must be WebP (.webp), 2 MB max.
          */
         image?: (string | null) | Media;
         caption?: string | null;
@@ -862,7 +864,7 @@ export interface Article {
          */
         imageUrl?: string | null;
         /**
-         * Only used if the Photo URL above is empty.
+         * Only used if the Photo URL above is empty. Images must be WebP (.webp), 2 MB max.
          */
         image?: (string | null) | Media;
         caption?: string | null;
@@ -896,7 +898,7 @@ export interface Article {
          */
         imageUrl?: string | null;
         /**
-         * Only used if the Photo URL above is empty. Falls back to this article's own photo if both are empty.
+         * Only used if the Photo URL above is empty. Falls back to this article's own photo if both are empty. Images must be WebP (.webp), 2 MB max.
          */
         image?: (string | null) | Media;
         link: string;
@@ -927,7 +929,7 @@ export interface Placement {
    */
   imageUrl?: string | null;
   /**
-   * Only used if the Photo URL above is empty.
+   * Only used if the Photo URL above is empty. Images must be WebP (.webp), 2 MB max.
    */
   image?: (string | null) | Media;
   /**
@@ -943,7 +945,7 @@ export interface Placement {
    */
   companyLogoUrl?: string | null;
   /**
-   * Only used if the Company Logo URL above is empty.
+   * Only used if the Company Logo URL above is empty. Images must be WebP (.webp), 2 MB max.
    */
   companyLogo?: (string | null) | Media;
   /**
@@ -981,7 +983,7 @@ export interface PlacementHero {
    */
   imageUrl?: string | null;
   /**
-   * Only used if the Photo URL above is empty.
+   * Only used if the Photo URL above is empty. Images must be WebP (.webp), 2 MB max.
    */
   image?: (string | null) | Media;
   /**
@@ -1005,7 +1007,7 @@ export interface PlacementHero {
    */
   companyLogoUrl?: string | null;
   /**
-   * Only used if the Company Logo URL above is empty.
+   * Only used if the Company Logo URL above is empty. Images must be WebP (.webp), 2 MB max.
    */
   companyLogo?: (string | null) | Media;
   /**
@@ -1031,7 +1033,7 @@ export interface Trendsetter {
    */
   imageUrl?: string | null;
   /**
-   * Only used if the Photo URL above is empty.
+   * Only used if the Photo URL above is empty. Images must be WebP (.webp), 2 MB max.
    */
   image?: (string | null) | Media;
   /**
@@ -1053,7 +1055,7 @@ export interface Trendsetter {
          */
         companyLogoUrl?: string | null;
         /**
-         * Only used if the Company Logo URL above is empty.
+         * Only used if the Company Logo URL above is empty. Images must be WebP (.webp), 2 MB max.
          */
         companyLogo?: (string | null) | Media;
         /**
@@ -1120,7 +1122,7 @@ export interface BlogPost {
    */
   bannerImageUrl?: string | null;
   /**
-   * Only used if the Banner Image URL above is empty.
+   * Only used if the Banner Image URL above is empty. Images must be WebP (.webp), 2 MB max.
    */
   bannerImage?: (string | null) | Media;
   /**
