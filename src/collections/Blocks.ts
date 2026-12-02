@@ -140,10 +140,7 @@ export const OverviewBlock: Block = {
     {
       name: 'table',
       type: 'group',
-      admin: {
-        description:
-          'The website always shows this table with the column titles Courses | Duration | Eligibility. Add one row per course.',
-      },
+      label: 'Courses | Duration | Eligibility',
       fields: [
         {
           name: 'rows',
