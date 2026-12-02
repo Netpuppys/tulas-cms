@@ -365,8 +365,10 @@ export interface Course {
             description1?: string | null;
             description2?: string | null;
             quote?: string | null;
+            /**
+             * The website always shows this table with the column titles Courses | Duration | Eligibility. Add one row per course.
+             */
             table?: {
-              headers?: string[] | null;
               rows?:
                 | {
                     program: string;
@@ -1417,7 +1419,6 @@ export interface CoursesSelect<T extends boolean = true> {
               table?:
                 | T
                 | {
-                    headers?: T;
                     rows?:
                       | T
                       | {

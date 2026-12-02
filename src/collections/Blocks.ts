@@ -140,15 +140,19 @@ export const OverviewBlock: Block = {
     {
       name: 'table',
       type: 'group',
+      admin: {
+        description:
+          'The website always shows this table with the column titles Courses | Duration | Eligibility. Add one row per course.',
+      },
       fields: [
-        { name: 'headers', type: 'text', hasMany: true },
         {
           name: 'rows',
           type: 'array',
+          labels: { singular: 'Row', plural: 'Rows' },
           fields: [
-            { name: 'program', type: 'text', required: true },
-            { name: 'duration', type: 'text' },
-            { name: 'eligibility', type: 'text' },
+            { name: 'program', type: 'text', label: 'Courses', required: true },
+            { name: 'duration', type: 'text', label: 'Duration' },
+            { name: 'eligibility', type: 'text', label: 'Eligibility' },
           ],
         },
       ],
