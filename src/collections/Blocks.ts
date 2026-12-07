@@ -1,4 +1,4 @@
-import type { Block, Field } from 'payload'
+import type { Block, Field, Where } from 'payload'
 import { EXPERIMENTAL_TableFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { IMAGE_UPLOAD_HINT } from '../lib/uploadRules'
 
@@ -251,6 +251,91 @@ export const CertificationsBlock: Block = {
     },
   ],
 }
+
+// "Certifications & Projects", "Internships" and "Placements" logo sections
+// on the course page. Editors only pick images - the headings and copy are
+// fixed on the website (tulas_rev CourseLogoSections.jsx), and each logo's
+// name comes from the image's own Alt text in Media. Images show in the
+// order picked here (drag to reorder). A block with no images is hidden.
+//
+// Instead of picking images, a block can reuse the same section of another
+// course ("Same as another course", e.g. MBA showing BBA's internship
+// logos). That other course's images are filled in when the course is read
+// (see src/lib/resolveLogoSources.ts), so later edits to them show up on
+// every course that reuses them.
+const logoBlockFields = (blockSlug: string, description: string): Field[] => [
+  {
+    name: 'source',
+    type: 'radio',
+    label: 'Logos',
+    defaultValue: 'own',
+    options: [
+      { label: 'Pick images', value: 'own' },
+      { label: 'Same as another course', value: 'course' },
+    ],
+    admin: { layout: 'horizontal' },
+  },
+  {
+    name: 'sourceCourse',
+    type: 'relationship',
+    relationTo: 'courses',
+    required: true,
+    label: 'Use the logos of',
+    // Only courses that have this same section, and never this course.
+    filterOptions: ({ id }) => {
+      const and: Where[] = [{ 'sections.blockType': { equals: blockSlug } }]
+      if (id) and.push({ id: { not_equals: id } })
+      return { and }
+    },
+    admin: {
+      condition: (_, siblingData) => siblingData?.source === 'course',
+      description:
+        "Shows that course's logos for this section, and keeps following any changes made to them there.",
+    },
+  },
+  {
+    name: 'images',
+    type: 'upload',
+    relationTo: 'media',
+    hasMany: true,
+    required: true,
+    minRows: 1,
+    label: 'Images',
+    // Media also holds PDFs - keep them out of the picker.
+    filterOptions: { mimeType: { contains: 'image' } },
+    admin: {
+      condition: (_, siblingData) => siblingData?.source !== 'course',
+      description: `${description} Each logo's name is taken from its Alt text in Media. ${IMAGE_UPLOAD_HINT}`,
+    },
+  },
+]
+
+export const CertificationLogosBlock: Block = {
+  slug: 'certificationLogos',
+  labels: { singular: 'Certifications & Projects (logos)', plural: 'Certifications & Projects (logos)' },
+  fields: logoBlockFields(
+    'certificationLogos',
+    'Partner logos for the "Certifications & Projects" grid. The Alt text is also shown as the card title.',
+  ),
+}
+
+export const InternshipLogosBlock: Block = {
+  slug: 'internshipLogos',
+  labels: { singular: 'Internships (logos)', plural: 'Internships (logos)' },
+  fields: logoBlockFields('internshipLogos', 'Company logos for the "Internship" slider.'),
+}
+
+export const PlacementLogosBlock: Block = {
+  slug: 'placementLogos',
+  labels: { singular: 'Placements (logos)', plural: 'Placements (logos)' },
+  fields: logoBlockFields('placementLogos', 'Recruiter logos for the "Placement" slider.'),
+}
+
+export const LOGO_BLOCK_SLUGS = [
+  CertificationLogosBlock.slug,
+  InternshipLogosBlock.slug,
+  PlacementLogosBlock.slug,
+]
 
 // Each tab carries its own content directly — no more matching a separate
 // "contents" entry to a tab by a hand-typed ID. Payload gives every array
@@ -518,6 +603,9 @@ export const CourseBlocks: Block[] = [
   CoursesGridBlock,
   AISectionBlock,
   CertificationsBlock,
+  CertificationLogosBlock,
+  InternshipLogosBlock,
+  PlacementLogosBlock,
   ProgramDetailsBlock,
   FeeTableBlock,
   EligibilityBlock,

@@ -466,6 +466,48 @@ export interface Course {
             blockType: 'certifications';
           }
         | {
+            source?: ('own' | 'course') | null;
+            /**
+             * Shows that course's logos for this section, and keeps following any changes made to them there.
+             */
+            sourceCourse?: (string | null) | Course;
+            /**
+             * Partner logos for the "Certifications & Projects" grid. The Alt text is also shown as the card title. Each logo's name is taken from its Alt text in Media. Images must be WebP (.webp), 2 MB max.
+             */
+            images?: (string | Media)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'certificationLogos';
+          }
+        | {
+            source?: ('own' | 'course') | null;
+            /**
+             * Shows that course's logos for this section, and keeps following any changes made to them there.
+             */
+            sourceCourse?: (string | null) | Course;
+            /**
+             * Company logos for the "Internship" slider. Each logo's name is taken from its Alt text in Media. Images must be WebP (.webp), 2 MB max.
+             */
+            images?: (string | Media)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'internshipLogos';
+          }
+        | {
+            source?: ('own' | 'course') | null;
+            /**
+             * Shows that course's logos for this section, and keeps following any changes made to them there.
+             */
+            sourceCourse?: (string | null) | Course;
+            /**
+             * Recruiter logos for the "Placement" slider. Each logo's name is taken from its Alt text in Media. Images must be WebP (.webp), 2 MB max.
+             */
+            images?: (string | Media)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'placementLogos';
+          }
+        | {
             badge?: string | null;
             title?: string | null;
             highlight?: string | null;
@@ -1538,6 +1580,33 @@ export interface CoursesSelect<T extends boolean = true> {
                     id?: T;
                   };
               handsOnItems?: T;
+              id?: T;
+              blockName?: T;
+            };
+        certificationLogos?:
+          | T
+          | {
+              source?: T;
+              sourceCourse?: T;
+              images?: T;
+              id?: T;
+              blockName?: T;
+            };
+        internshipLogos?:
+          | T
+          | {
+              source?: T;
+              sourceCourse?: T;
+              images?: T;
+              id?: T;
+              blockName?: T;
+            };
+        placementLogos?:
+          | T
+          | {
+              source?: T;
+              sourceCourse?: T;
+              images?: T;
               id?: T;
               blockName?: T;
             };

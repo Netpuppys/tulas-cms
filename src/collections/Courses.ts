@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 import { CourseBlocks } from './Blocks'
 import { publishedOrLoggedIn } from '../access/publishedOrLoggedIn'
 import { SCHOOL_OPTIONS } from '../lib/schools'
+import { cleanLogoSources, resolveLogoSources } from '../lib/resolveLogoSources'
 
 export const Courses: CollectionConfig = {
   slug: 'courses',
@@ -217,6 +218,9 @@ export const Courses: CollectionConfig = {
     },
   ],
   hooks: {
+    // Logo sections set to "Same as another course" - see resolveLogoSources.ts.
+    beforeChange: [cleanLogoSources],
+    afterRead: [resolveLogoSources],
     beforeValidate: [
       ({ data }) => {
         if (data?.slug && typeof data.slug === 'string' && data.slug.includes('/')) {
