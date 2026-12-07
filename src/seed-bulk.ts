@@ -96,20 +96,6 @@ const batch1 = [
         ]
       },
       {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications", highlight: "& Projects", para: "Beyond the degree — globally recognized certifications, real projects, and continuous industry exposure that make graduates job-ready." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Premier certifications backed by IIT Kanpur's Electronics & ICT Academy — adding national credibility to your skill set." },
-          { isMain: false, badge: "", name: "AWS", desc: "Cloud certifications" },
-          { isMain: false, badge: "", name: "Microsoft", desc: "Azure & developer tracks" },
-          { isMain: false, badge: "", name: "Google", desc: "Cloud & AI certifications" },
-          { isMain: false, badge: "", name: "NVIDIA", desc: "Deep learning & AI" },
-          { isMain: false, badge: "", name: "Oracle", desc: "Database & Java" },
-          { isMain: false, badge: "", name: "Python", desc: "Programming certifications" }
-        ],
-        handsOnItems: ["Live Projects", "Hackathons", "Coding Challenges", "Research Projects", "Product Development", "Innovation Competitions"]
-      },
-      {
         blockType: 'programDetails',
         badge: "CSE · Academic Framework",
         title: "Program",
@@ -348,21 +334,6 @@ const batch1 = [
         ]
       },
       {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications,", highlight: "& Projects", para: "Beyond the degree — globally recognised certifications, real campaigns, and continuous industry exposure that make graduates job-ready from day one." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Enhance your business and digital marketing expertise through industry-recognised certifications backed by IIT Kanpur's Electronics & ICT Academy." },
-          { isMain: false, badge: "", name: "Google Digital Marketing", desc: "Fundamentals & strategy" },
-          { isMain: false, badge: "", name: "Google Analytics", desc: "Data & campaign analytics" },
-          { isMain: false, badge: "", name: "Meta Certified Digital Marketing Associate", desc: "Facebook & Instagram ads" },
-          { isMain: false, badge: "", name: "HubSpot Content Marketing", desc: "Content strategy & SEO" },
-          { isMain: false, badge: "", name: "HubSpot Inbound Marketing", desc: "Lead generation & CRM" },
-          { isMain: false, badge: "", name: "Semrush SEO", desc: "Search engine optimisation" },
-          { isMain: false, badge: "", name: "Shopify Foundations", desc: "E-commerce management" }
-        ],
-        handsOnItems: ["Live Client Projects", "Brand Audits", "Marketing Simulations", "AI Campaign Development", "Business Case Studies", "Startup Challenges", "Marketing Competitions", "Digital Portfolio Development"]
-      },
-      {
         blockType: 'programDetails',
         badge: "BBA Digital Marketing · Academic Framework",
         title: "Program",
@@ -503,21 +474,6 @@ const batch1 = [
         ]
       },
       {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications", highlight: "& Projects", para: "Beyond the degree — globally recognised certifications, real analytics projects, and continuous industry exposure that make graduates job-ready from day one." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Strengthen your analytical and business decision-making skills through globally recognised industry certifications integrated into the curriculum." },
-          { isMain: false, badge: "", name: "Google Digital Marketing", desc: "Digital Marketing Mastery" },
-          { isMain: false, badge: "", name: "Google Analytics", desc: "Data-Driven Decision Making" },
-          { isMain: false, badge: "", name: "Meta Blueprint", desc: "Social Media Expertise" },
-          { isMain: false, badge: "", name: "HubSpot Content Marketing", desc: "Content Strategy Excellence" },
-          { isMain: false, badge: "", name: "HubSpot Inbound Marketing", desc: "Inbound Growth Strategies" },
-          { isMain: false, badge: "", name: "Semrush SEO", desc: "Advanced Search Optimization" },
-          { isMain: false, badge: "", name: "Shopify Foundations", desc: "E-Commerce Fundamentals" }
-        ],
-        handsOnItems: ["Live Business Analytics Projects", "Business Dashboards", "Industry Case Studies", "AI Business Simulations", "Data Visualization Challenges", "Business Consulting Projects", "Analytics Competitions", "Professional Portfolio Development"]
-      },
-      {
         blockType: 'programDetails',
         badge: "BBA Business Analytics · Academic Framework",
         title: "Program",
@@ -642,20 +598,6 @@ const batch2 = [
         ],
       },
       {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications", highlight: "& Projects", para: "Beyond the degree — globally recognized certifications, real projects, and continuous industry exposure that make graduates job-ready." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Premier certifications backed by IIT Kanpur's Electronics & ICT Academy — adding national credibility to your skill set." },
-          { isMain: false, badge: "", name: "CEH (EC-Council)", desc: "Certified Ethical Hacker" },
-          { isMain: false, badge: "", name: "CompTIA Security+", desc: "Security fundamentals" },
-          { isMain: false, badge: "", name: "AWS", desc: "Cloud security tracks" },
-          { isMain: false, badge: "", name: "Cisco", desc: "CCNA & network security" },
-          { isMain: false, badge: "", name: "Microsoft", desc: "Azure security" },
-          { isMain: false, badge: "", name: "Python", desc: "Security automation" },
-        ],
-        handsOnItems: ["Capture The Flag", "Penetration Testing Labs", "Security Hackathons", "Vulnerability Research", "SOC Simulations", "Bug Bounty Programs"],
-      },
-      {
         blockType: 'programDetails',
         badge: "Cyber Security · Academic Framework",
         title: "Program",
@@ -774,20 +716,6 @@ const batch2 = [
           { num: "03", title: "Intelligence", desc: "Machine learning, deep learning, NLP and computer vision." },
           { num: "04", title: "Frontier", desc: "Generative AI, MLOps, cloud analytics and capstone specialization." },
         ],
-      },
-      {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications", highlight: "& Projects", para: "Beyond the degree — globally recognized certifications, real projects, and continuous industry exposure that make graduates job-ready." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Premier certifications backed by IIT Kanpur's Electronics & ICT Academy — adding national credibility to your data science skill set." },
-          { isMain: false, badge: "", name: "AWS", desc: "Data & ML certifications" },
-          { isMain: false, badge: "", name: "Microsoft", desc: "Azure Data & AI tracks" },
-          { isMain: false, badge: "", name: "Google", desc: "Data Analytics & AI" },
-          { isMain: false, badge: "", name: "NVIDIA", desc: "Deep learning & AI" },
-          { isMain: false, badge: "", name: "Tableau / Power BI", desc: "Visualization certifications" },
-          { isMain: false, badge: "", name: "Python", desc: "Programming certifications" },
-        ],
-        handsOnItems: ["Live Data Projects", "Hackathons", "Kaggle Challenges", "Research Projects", "Capstone Projects", "Datathons"],
       },
       {
         blockType: 'programDetails',
@@ -971,18 +899,6 @@ const batch2 = [
         ],
       },
       {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications, Projects", highlight: "& Live Campaigns", para: "Globally recognised certifications, real brand campaigns, and continuous industry exposure that make graduates job-ready." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Independent, competency-based Year 1 and Year 2 certificates covering the full MBA programme — adding national credibility to your skill set." },
-          { isMain: false, badge: "", name: "Google", desc: "AI Essentials (Sem I)" },
-          { isMain: false, badge: "", name: "Meta", desc: "Blueprint — Digital Marketing Fundamentals (Sem I)" },
-          { isMain: false, badge: "", name: "HubSpot Academy", desc: "Digital Marketing, Marketing Hub & Content Marketing (Sem II–IV)" },
-          { isMain: false, badge: "", name: "DeepLearning.AI", desc: "AI for Everyone, via Coursera (Sem III)" },
-        ],
-        handsOnItems: ["Brand Audit Project", "Live Brand Campaign", "Industry Live Brand Project", "Case Competitions", "Agency Simulation Workshop", "CMO-Panel Capstone"],
-      },
-      {
         blockType: 'programDetails',
         badge: "MBA DM · Academic Framework",
         title: "Program",
@@ -1103,20 +1019,6 @@ const batch3 = [
         ]
       },
       {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications", highlight: "& Projects", para: "Beyond the degree — globally recognized certifications, real projects, and continuous industry exposure that make graduates job-ready." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Premier certifications backed by IIT Kanpur's Electronics & ICT Academy — adding national credibility to your skill set." },
-          { isMain: false, badge: "", name: "CEH (EC-Council)", desc: "Certified Ethical Hacker" },
-          { isMain: false, badge: "", name: "CompTIA Security+", desc: "Security fundamentals" },
-          { isMain: false, badge: "", name: "AWS", desc: "Cloud security tracks" },
-          { isMain: false, badge: "", name: "Cisco", desc: "CCNA & network security" },
-          { isMain: false, badge: "", name: "Microsoft", desc: "Azure security" },
-          { isMain: false, badge: "", name: "Python", desc: "Security automation" }
-        ],
-        handsOnItems: ["Capture The Flag", "Penetration Testing Labs", "Security Hackathons", "Vulnerability Research", "SOC Simulations", "Bug Bounty Programs"]
-      },
-      {
         blockType: 'programDetails',
         badge: "MCA Artificial Intelligence & Machine Learning · Academic Framework",
         title: "Program",
@@ -1216,18 +1118,6 @@ const batch3 = [
         ]
       },
       {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications", highlight: "& Projects", para: "Beyond the degree — globally recognized certifications, real projects, and continuous industry exposure that make graduates job-ready." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Premier, competency-based certifications backed by IIT Kanpur's Electronics & ICT Academy — adding national credibility to your MBA." },
-          { isMain: false, badge: "", name: "Google", desc: "AI & digital certifications" },
-          { isMain: false, badge: "", name: "Meta", desc: "Marketing & analytics blueprints" },
-          { isMain: false, badge: "", name: "Microsoft", desc: "Power BI & Azure fundamentals" },
-          { isMain: false, badge: "", name: "HubSpot / SAP", desc: "Marketing, CRM & ERP tracks" }
-        ],
-        handsOnItems: ["Live Business Projects", "Industry Live Project", "Case Competitions", "Business Simulations", "Research Projects", "CXO-Panel Capstone"]
-      },
-      {
         blockType: 'programDetails',
         badge: "MBA · Academic Framework",
         title: "Program",
@@ -1316,20 +1206,6 @@ const batch3 = [
           { num: "03", title: "ML & AI Applications", desc: "Machine learning fundamentals, React, AI tools for developers, and an industry project." },
           { num: "04", title: "AI Product & Capstone", desc: "Build a complete AI-powered application and graduate via internship or capstone." }
         ]
-      },
-      {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications", highlight: "& Projects", para: "9 industry certifications aligned across three years — a maximum of two per semester, with content fully taught before assessment." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association · 3 Certificates", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Independent, competency-based Year 1, Year 2, and Year 3 certificates covering the full BCA programme." },
-          { isMain: false, badge: "", name: "NVIDIA", desc: "AI Fundamentals (DLIFND) — Sem I" },
-          { isMain: false, badge: "", name: "Google", desc: "AI Essentials (Sem I) & Cloud Digital Leader (Sem III)" },
-          { isMain: false, badge: "", name: "GitHub", desc: "GitHub Foundations Certification — Sem II" },
-          { isMain: false, badge: "", name: "freeCodeCamp", desc: "JavaScript Algorithms & Data Structures — Sem IV" },
-          { isMain: false, badge: "", name: "DeepLearning.AI", desc: "Deep Learning Specialisation — Sem V" },
-          { isMain: false, badge: "", name: "Tulas Institute", desc: "Programme Completion Certificate — Sem VI" }
-        ],
-        handsOnItems: ["First Live Deployment (Sem II)", "Mini Project — Full Stack App (Sem III)", "Project I — Deployed Web App (Sem IV)", "Industry Project (Sem V)", "AI Product Development (Sem VI)", "Industry-Panel Capstone"]
       },
       {
         blockType: 'programDetails',
@@ -1453,20 +1329,6 @@ const batch3 = [
           { num: "03", title: "Backend & APIs", desc: "Node.js/Express, Django, Spring Boot, Laravel, REST APIs, microservices, and cloud deployment." },
           { num: "04", title: "Capstone & Career", desc: "Internship, capstone project across your chosen stack, live deployment, and placement readiness." }
         ]
-      },
-      {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications", highlight: "& Projects", para: "8 industry certifications aligned across four years — with content fully taught before assessment, and six live projects built from scratch." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association · 3 Certificates", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Independent, competency-based Year 1, Year 2, and Year 3 certificates covering advanced algorithms, system design, and AI-integrated web development." },
-          { isMain: false, badge: "", name: "MongoDB", desc: "MongoDB Developer Certification — Sem IV" },
-          { isMain: false, badge: "", name: "GitHub", desc: "GitHub Foundations Certification — Sem III" },
-          { isMain: false, badge: "", name: "Meta", desc: "React Developer Certification — Sem III" },
-          { isMain: false, badge: "", name: "AWS / Google Cloud", desc: "Cloud Practitioner / Cloud Digital Leader — Sem V" },
-          { isMain: false, badge: "", name: "Docker / Postman", desc: "Container & API Testing Certification — Sem VI" },
-          { isMain: false, badge: "", name: "Tulas Institute", desc: "Programme Completion Certificate — Sem VIII" }
-        ],
-        handsOnItems: ["Web Mini Project I — HTML/CSS/JS (Sem II)", "Web Mini Project II — React App (Sem III)", "Full Stack Project I — MERN / Django (Sem IV)", "Full Stack Project II — Spring Boot / Laravel (Sem V)", "Full Stack Project III — AI-Powered App (Sem VI)", "Internship / Capstone — Live Deployed Product (Sem VII–VIII)"]
       },
       {
         blockType: 'programDetails',
@@ -1596,18 +1458,6 @@ const batch3 = [
         ]
       },
       {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications, Projects", highlight: "& Live Practice", para: "Globally recognised certifications and continuous industry exposure that make graduates job-ready." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Independent, competency-based Year 1 and Year 2 certificates covering the full MBA programme — adding national credibility to your skill set." },
-          { isMain: false, badge: "", name: "Google", desc: "Data Analytics Professional Certificate (Sem I)" },
-          { isMain: false, badge: "", name: "Microsoft", desc: "Power BI Data Analyst Associate (Sem II)" },
-          { isMain: false, badge: "", name: "Tableau", desc: "Desktop Specialist Certification (Sem III)" },
-          { isMain: false, badge: "", name: "IBM", desc: "Data Science Foundations (Sem III–IV)" }
-        ],
-        handsOnItems: ["Business Statistics Project", "Live Analytics Project", "Industry Live Analytics Project", "Case Competitions", "BI Dashboard Simulation", "Data Strategy Capstone"]
-      },
-      {
         blockType: 'programDetails',
         badge: "MBA Business Analytics · Academic Framework",
         title: "Program",
@@ -1721,18 +1571,6 @@ const batch4 = [
           { num: "03", title: "Advanced AI", desc: "AI Tools for Marketers – III (Advanced) alongside Digital Transformation & Business Models." },
           { num: "04", title: "Leadership & Simulation", desc: "Brand Leadership Workshop & Industry Simulation heading into the capstone." }
         ]
-      },
-      {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications, Projects", highlight: "& Live Practice", para: "Globally recognised certifications and continuous industry exposure that make graduates job-ready." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Independent, competency-based Year 1 and Year 2 certificates covering the full MBA programme — adding national credibility to your skill set." },
-          { isMain: false, badge: "Google", name: "Analytics & AI Essentials", desc: "Sem I" },
-          { isMain: false, badge: "Meta", name: "Blueprint — Marketing Fundamentals", desc: "Sem I" },
-          { isMain: false, badge: "HubSpot Academy", name: "Marketing & Content Marketing", desc: "Sem II–IV" },
-          { isMain: false, badge: "Nielsen / Kantar", name: "Market Research Foundations", desc: "Sem III" }
-        ],
-        handsOnItems: ["Consumer Research Project", "Live Brand Campaign", "Industry Live Brand Project", "Case Competitions", "Retail Simulation Workshop", "Leadership Capstone"]
       },
       {
         blockType: 'programDetails',
@@ -1857,18 +1695,6 @@ const batch4 = [
         ]
       },
       {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications, Projects", highlight: "& Live Practice", para: "Globally recognised certifications and continuous industry exposure that make graduates job-ready HR professionals." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Independent, competency-based Year 1 and Year 2 certificates covering the full MBA programme — adding national credibility to your HR skill set." },
-          { isMain: false, badge: "SHRM", name: "HR Management Essentials", desc: "Sem I" },
-          { isMain: false, badge: "LinkedIn Learning", name: "People Analytics Certification", desc: "Sem II" },
-          { isMain: false, badge: "Coursera", name: "HR Management & Analytics Specialisation", desc: "Sem III" },
-          { isMain: false, badge: "HRCI", name: "Associate Professional in HR — aPHR", desc: "Sem III–IV" }
-        ],
-        handsOnItems: ["Organisational Diagnosis Project", "Live Talent Audit Project", "Industry Live HR Project", "Case Competitions", "Talent Simulation Workshop", "HR Leadership Capstone"]
-      },
-      {
         blockType: 'programDetails',
         badge: "MBA HRM · Academic Framework",
         title: "Program",
@@ -1989,18 +1815,6 @@ const batch4 = [
           { num: "03", title: "Advanced AI", desc: "AI Tools for Finance – III (Advanced) alongside Digital Transformation & Business Models." },
           { num: "04", title: "Leadership & Simulation", desc: "Capital Markets Leadership Workshop & Industry Simulation heading into the capstone." }
         ]
-      },
-      {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications, Projects", highlight: "& Live Practice", para: "Globally recognised certifications and continuous industry exposure that make graduates job-ready finance professionals." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Independent, competency-based Year 1 and Year 2 certificates covering the full MBA programme — adding national credibility to your financial skill set." },
-          { isMain: false, badge: "NSE Academy", name: "Financial Markets Certification", desc: "Sem I" },
-          { isMain: false, badge: "Bloomberg Market Concepts", name: "Capital Markets Foundations", desc: "Sem II" },
-          { isMain: false, badge: "Coursera / Yale", name: "Financial Markets Specialisation", desc: "Sem III" },
-          { isMain: false, badge: "CFA Institute", name: "Investment Foundations", desc: "Sem III–IV" }
-        ],
-        handsOnItems: ["Financial Modelling Project", "Live Valuation Project", "Industry Live Finance Project", "Case Competitions", "Trading & Markets Simulation", "Capital Markets Capstone"]
       },
       {
         blockType: 'programDetails',
@@ -2124,18 +1938,6 @@ const batch4 = [
         ]
       },
       {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications, Projects", highlight: "& Live Practice", para: "Globally recognised certifications and continuous industry exposure that make graduates job-ready for cross-border business leadership." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Independent, competency-based Year 1 and Year 2 certificates covering the full MBA programme — adding national credibility to your international business skill set." },
-          { isMain: false, badge: "World Trade Institute", name: "International Trade Fundamentals", desc: "Sem I" },
-          { isMain: false, badge: "Coursera / IE Business School", name: "Global Strategy & Cross-Border Business", desc: "Sem II" },
-          { isMain: false, badge: "DGFT / Export-Import Bodies", name: "Export-Import Documentation & Compliance", desc: "Sem III" },
-          { isMain: false, badge: "Trade Compliance", name: "Trade Compliance & Customs Management", desc: "Sem III–IV" }
-        ],
-        handsOnItems: ["Global Market Research Project", "Live Market-Entry Project", "Industry Live Global Trade Project", "Case Competitions", "Cross-Border Simulation Workshop", "Global Leadership Capstone"]
-      },
-      {
         blockType: 'programDetails',
         badge: "MBA International Business · Academic Framework",
         title: "Program",
@@ -2239,18 +2041,6 @@ const batch4 = [
           { num: "03", title: "Advanced AI", desc: "AI Tools for Agri-Business – III (Advanced) alongside Digital Transformation & Business Models." },
           { num: "04", title: "Leadership & Simulation", desc: "Rural Leadership Workshop & Industry Simulation heading into the capstone." }
         ]
-      },
-      {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications, Projects", highlight: "& Live Practice", para: "Globally recognised certifications and continuous industry exposure that make graduates job-ready." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Independent, competency-based Year 1 and Year 2 certificates covering the full MBA programme — adding national credibility to your skill set." },
-          { isMain: false, badge: "NABARD-Style Agri Finance", name: "Agri Finance Foundations", desc: "Sem I" },
-          { isMain: false, badge: "ICAR-Aligned Coursework", name: "Agricultural Economics Essentials", desc: "Sem II" },
-          { isMain: false, badge: "Coursera", name: "Agribusiness & Food Value Chain Specialisation", desc: "Sem III" },
-          { isMain: false, badge: "Precision Agri-Tech Bodies", name: "Precision Agriculture Foundations", desc: "Sem III–IV" }
-        ],
-        handsOnItems: ["Farm-to-Market Research Project", "Live Agri-Market Project", "Industry Live Agri-Business Project", "Case Competitions", "Rural Market Simulation Workshop", "Rural Leadership Capstone"]
       },
       {
         blockType: 'programDetails',
@@ -2527,18 +2317,6 @@ const batch5 = [
         ]
       },
       {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Skill", highlight: "Development", para: "Beyond the degree — practical legal skill-building and continuous real-world exposure that make graduates practice-ready for courts, civil services, and public institutions." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Recognition", name: "Bar Council of India (BCI) Approved", desc: "A BCI-approved curriculum ensures the degree meets the professional standards required to practise law in India." },
-          { isMain: false, badge: "", name: "Legal Research Tools", desc: "Training on Manupatra / SCC Online-style legal databases" },
-          { isMain: false, badge: "", name: "ADR & Mediation", desc: "Mediation, negotiation & arbitration skill-building" },
-          { isMain: false, badge: "", name: "Moot Court Certification", desc: "Certified participation in moot court competitions" },
-          { isMain: false, badge: "", name: "Legal Drafting Workshops", desc: "Petitions, legal opinions & documentation practice" }
-        ],
-        handsOnItems: ["Moot Court Competitions", "Mock Trials & Court Visits", "Legal Aid Clinics", "Policy Research Projects", "Mediation & Arbitration Exercises", "Internship Programmes"]
-      },
-      {
         blockType: 'programDetails',
         badge: "BA LL.B. · Academic Framework",
         title: "Program",
@@ -2667,18 +2445,6 @@ const batch6 = [
         ]
       },
       {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Skill", highlight: "Development", para: "Beyond the degree — practical legal skill-building and continuous industry exposure that make graduates practice-ready." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Recognition", name: "Bar Council of India (BCI) Approved", desc: "A BCI-approved curriculum ensures the degree meets the professional standards required to practise law in India." },
-          { isMain: false, badge: "", name: "Legal Research Tools", desc: "Training on Manupatra / SCC Online-style legal databases" },
-          { isMain: false, badge: "", name: "ADR & Mediation", desc: "Mediation, negotiation & arbitration skill-building" },
-          { isMain: false, badge: "", name: "Moot Court Certification", desc: "Certified participation in moot court competitions" },
-          { isMain: false, badge: "", name: "Legal Drafting Workshops", desc: "Contracts, petitions & legal documentation practice" }
-        ],
-        handsOnItems: ["Moot Court Competitions", "Mock Trials", "Court Visits & Legal Aid Clinics", "Client Counselling & Mediation Exercises", "Drafting Workshops & Case Law Analysis", "Internship Programmes"]
-      },
-      {
         blockType: 'programDetails',
         badge: "BBA LL.B. · Academic Framework",
         title: "Program",
@@ -2780,20 +2546,6 @@ const batch6 = [
           { num: "03", title: "Full Stack Specialisation", desc: "Web Technologies, AI, advanced electives, and a second Mini Project." },
           { num: "04", title: "Capstone & Innovation", desc: "Software Quality Assurance, Innovation & Entrepreneurship, and a Major Project." }
         ]
-      },
-      {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications, Projects", highlight: "& Industry Exposure", para: "Globally recognised certifications, live project work, and continuous industry exposure that make every MCA Full Stack graduate job-ready from day one." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Premier certifications backed by IIT Kanpur's Electronics & ICT Academy — adding national credibility and industry recognition to your MCA degree." },
-          { isMain: false, badge: "", name: "AWS / Azure / GCP", desc: "Cloud platform certifications" },
-          { isMain: false, badge: "", name: "MongoDB", desc: "NoSQL database certification" },
-          { isMain: false, badge: "", name: "GitHub", desc: "Version control & CI/CD" },
-          { isMain: false, badge: "", name: "Docker & Kubernetes", desc: "Containerization & DevOps" },
-          { isMain: false, badge: "", name: "Node.js / Express", desc: "Backend development track" },
-          { isMain: false, badge: "", name: "Python", desc: "Programming & scripting cert" }
-        ],
-        handsOnItems: ["Mini Project 1 (Semester II)", "Mini Project 2 (Semester III)", "Hackathons & Case Studies", "Industry Mentorship & Expert Talks", "Research Projects & Publications", "Industry-Sponsored Major Project (Semester IV)"]
       },
       {
         blockType: 'programDetails',
@@ -2919,20 +2671,6 @@ const batch6 = [
           { num: "03", title: "Specialisation", desc: "Chosen elective track, AI, web technologies, and a second mini project." },
           { num: "04", title: "Capstone & Innovation", desc: "Quality assurance, entrepreneurship, and an industry-sponsored major project." }
         ]
-      },
-      {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications", highlight: "& Projects", para: "Globally recognised certifications, hands-on labs, and continuous industry exposure that make graduates job-ready from day one." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Premier certifications backed by IIT Kanpur's Electronics & ICT Academy — adding national credibility to your MCA degree." },
-          { isMain: false, badge: "", name: "AWS", desc: "Cloud certifications" },
-          { isMain: false, badge: "", name: "Microsoft", desc: "Azure & developer tracks" },
-          { isMain: false, badge: "", name: "Google", desc: "Cloud & AI certifications" },
-          { isMain: false, badge: "", name: "NVIDIA", desc: "Deep learning & AI" },
-          { isMain: false, badge: "", name: "Oracle", desc: "Database & Java" },
-          { isMain: false, badge: "", name: "Python", desc: "Programming certifications" }
-        ],
-        handsOnItems: ["Live Projects", "Hackathons", "Coding Challenges", "Research Projects", "Product Development", "Innovation Competitions"]
       },
       {
         blockType: 'programDetails',
@@ -3065,18 +2803,6 @@ const batch6 = [
           { num: "03", title: "Year 3", desc: "Plant pathology, entomology, and animal science through practical training." },
           { num: "04", title: "Year 4", desc: "Agricultural economics, extension education, and a capstone/major project." }
         ]
-      },
-      {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications", highlight: "& Projects", para: "Hands-on lab work, field practice, and continuous industry exposure that make graduates job-ready." },
-        certificationAssociations: [
-          { isMain: true, badge: "Curriculum Foundation", name: "ICAR-Aligned Curriculum", desc: "A curriculum built on Indian Council of Agricultural Research recommendations, giving the degree national academic credibility." },
-          { isMain: false, badge: "", name: "Soil & Seed Testing", desc: "Practical lab certification" },
-          { isMain: false, badge: "", name: "Organic Farming", desc: "Sustainable practice certification" },
-          { isMain: false, badge: "", name: "Precision Agriculture", desc: "Agri-tech tools training" },
-          { isMain: false, badge: "", name: "Agribusiness Management", desc: "Farm & enterprise management" }
-        ],
-        handsOnItems: ["Soil & Seed Testing Lab", "Crop Production Projects", "Farm & Field Practice", "Industrial & Farm Visits", "Rural Extension Activities", "Major/Capstone Project"]
       },
       {
         blockType: 'programDetails',
@@ -3281,20 +3007,6 @@ const batch7 = [
         ]
       },
       {
-        blockType: 'certifications',
-        header: { label: "Research, Certifications & Innovation", title: "Certifications, Projects", highlight: "& Innovation", para: "Go beyond the classroom with advanced research, industry-recognised certifications, real-world problem-solving, and innovation-driven learning." },
-        certificationAssociations: [
-          { isMain: true, badge: "Flagship Association", name: "IIT Kanpur E&ICT Academy Certifications", desc: "Premier certification programmes offered through the Electronics & ICT Academy, IIT Kanpur — strengthening your expertise in advanced computing and emerging technologies." },
-          { isMain: false, badge: "", name: "AWS", desc: "Cloud Computing & Solutions Architecture" },
-          { isMain: false, badge: "", name: "Microsoft", desc: "Azure, AI & Developer Technologies" },
-          { isMain: false, badge: "", name: "Google", desc: "Cloud Computing & Artificial Intelligence" },
-          { isMain: false, badge: "", name: "NVIDIA", desc: "Deep Learning & Accelerated Computing" },
-          { isMain: false, badge: "", name: "Oracle", desc: "Advanced Database & Java Technologies" },
-          { isMain: false, badge: "", name: "Python Institute", desc: "Advanced Python Programming" }
-        ],
-        handsOnItems: ["Research & Dissertation", "Industry-Sponsored Projects", "Hackathons & Innovation Challenges", "Research Publications", "Product Development & Prototyping", "Technology Incubation & Entrepreneurship"]
-      },
-      {
         blockType: 'programDetails',
         badge: "M.Tech CSE · Academic Framework",
         title: "Program",
@@ -3430,17 +3142,6 @@ const batch7 = [
           { num: "03", title: "Advanced Simulation & Research", desc: "CFD, thermal modelling, ANSYS & MATLAB simulations, and dissertation-based specialisation." },
           { num: "04", title: "Future Energy Technologies", desc: "Renewable energy, hydrogen and fuel cell technologies, digital twins, and AI-driven optimisation." }
         ]
-      },
-      {
-        blockType: 'certifications',
-        header: { label: "Research, Certifications & Innovation", title: "Certifications, Projects", highlight: "& Innovation", para: "Complement your postgraduate education with globally recognised professional certifications in advanced simulation, digital engineering, and sustainable energy technologies." },
-        certificationAssociations: [
-          { isMain: true, badge: "Simulation Leader", name: "ANSYS — CFD, Heat Transfer & Multiphysics Simulation", desc: "Industry-leading simulation certification for computational fluid dynamics and multiphysics thermal analysis." },
-          { isMain: false, badge: "", name: "SolidWorks Simulation", desc: "Thermal & Mechanical Analysis" },
-          { isMain: false, badge: "", name: "NPTEL / SWAYAM", desc: "Advanced Thermal Engineering & Renewable Energy" },
-          { isMain: false, badge: "", name: "ASHRAE Learning Programs", desc: "HVAC, Building Energy Systems & Sustainable Cooling" }
-        ],
-        handsOnItems: ["Frontier Research & Thesis", "Industry-Integrated Research Projects", "Computational Engineering & Digital Simulation", "Research Publications & Global Conferences", "Technology Development & Advanced Prototyping", "Sponsored Research & Consultancy Projects"]
       },
       {
         blockType: 'programDetails',
@@ -3580,17 +3281,6 @@ const batch7 = [
         ]
       },
       {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Software Training", highlight: "& Certifications", para: "Exposure to cutting-edge software tools for real-world structural engineering applications." },
-        certificationAssociations: [
-          { isMain: true, badge: "Software Training", name: "STAAD Pro, ETABS, SAP2000, ANSYS & BIM Tools", desc: "Hands-on software training for structural simulation and modelling, applied to real-world engineering problems." },
-          { isMain: false, badge: "", name: "AutoDesk / Bentley", desc: "Professional software certifications" },
-          { isMain: false, badge: "", name: "LEED / IGBC", desc: "Green Building Certification Workshops" },
-          { isMain: false, badge: "", name: "Design Codes", desc: "IS, Eurocode & ACI standards training" }
-        ],
-        handsOnItems: ["STAAD Pro / ETABS / SAP2000 Labs", "ANSYS & BIM Modelling", "Research & Dissertation", "Industry Consultancy Projects", "Publications in Reputed Journals", "Internships"]
-      },
-      {
         blockType: 'programDetails',
         badge: "M.Tech Structural Engineering · Academic Framework",
         title: "Program",
@@ -3720,18 +3410,6 @@ const batch7 = [
           { num: "03", title: "Year 3", desc: "Financial management, auditing, corporate law, and a research/capstone project." },
           { num: "04", title: "Beyond", desc: "CA/CS foundation readiness, higher studies, or direct industry entry." }
         ]
-      },
-      {
-        blockType: 'certifications',
-        header: { label: "Practical Learning", title: "Certifications", highlight: "& Projects", para: "Practical, tool-based skill-building that makes graduates job-ready and CA/CS-exam-ready." },
-        certificationAssociations: [
-          { isMain: true, badge: "Professional Pathway", name: "CA / CS Foundation-Ready Curriculum", desc: "A curriculum designed to give students a strong head start toward Chartered Accountancy and Company Secretaryship qualifications." },
-          { isMain: false, badge: "", name: "Tally & GST", desc: "Accounting software certification" },
-          { isMain: false, badge: "", name: "Advanced Excel", desc: "Financial modelling skills" },
-          { isMain: false, badge: "", name: "NISM", desc: "Stock market & securities certification" },
-          { isMain: false, badge: "", name: "Digital Banking", desc: "Fintech & banking operations" }
-        ],
-        handsOnItems: ["Accounting Software Labs", "Business Case Studies", "Industry Visits", "Research Project", "Guest Lectures & Expert Sessions", "Internship Programme"]
       },
       {
         blockType: 'programDetails',

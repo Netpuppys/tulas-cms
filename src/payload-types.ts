@@ -442,30 +442,6 @@ export interface Course {
             blockType: 'aiSection';
           }
         | {
-            header?: {
-              label?: string | null;
-              title?: string | null;
-              highlight?: string | null;
-              para?: string | null;
-            };
-            certificationAssociations?:
-              | {
-                  isMain?: boolean | null;
-                  badge?: string | null;
-                  name: string;
-                  desc?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
-            /**
-             * Currently rendered as plain strings — flag with your dev if these should support icons/images later.
-             */
-            handsOnItems?: string[] | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'certifications';
-          }
-        | {
             source?: ('own' | 'course') | null;
             /**
              * Shows that course's logos for this section, and keeps following any changes made to them there.
@@ -1556,30 +1532,6 @@ export interface CoursesSelect<T extends boolean = true> {
                     desc?: T;
                     id?: T;
                   };
-              id?: T;
-              blockName?: T;
-            };
-        certifications?:
-          | T
-          | {
-              header?:
-                | T
-                | {
-                    label?: T;
-                    title?: T;
-                    highlight?: T;
-                    para?: T;
-                  };
-              certificationAssociations?:
-                | T
-                | {
-                    isMain?: T;
-                    badge?: T;
-                    name?: T;
-                    desc?: T;
-                    id?: T;
-                  };
-              handsOnItems?: T;
               id?: T;
               blockName?: T;
             };

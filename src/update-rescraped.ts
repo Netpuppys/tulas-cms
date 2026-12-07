@@ -78,20 +78,6 @@ const updates = [
         ],
       },
       {
-        blockType: 'certifications',
-        header: { label: 'Practical Learning', title: 'Certifications, Projects', highlight: '& Industry Exposure', para: 'Globally recognised certifications, hands-on labs, and continuous industry exposure that make graduates job-ready.' },
-        certificationAssociations: [
-          { isMain: true, badge: 'Flagship Association', name: 'IIT Kanpur E&ICT Academy Certifications', desc: "Premier certifications backed by IIT Kanpur's Electronics & ICT Academy — adding national credibility to your skill set." },
-          { isMain: false, badge: '', name: 'AWS', desc: 'Cloud certifications' },
-          { isMain: false, badge: '', name: 'Microsoft', desc: 'Azure & developer tracks' },
-          { isMain: false, badge: '', name: 'Google', desc: 'Cloud & AI certifications' },
-          { isMain: false, badge: '', name: 'NVIDIA', desc: 'Deep learning & AI' },
-          { isMain: false, badge: '', name: 'Oracle', desc: 'Database & Java' },
-          { isMain: false, badge: '', name: 'Python', desc: 'Programming certifications' },
-        ],
-        handsOnItems: ['Live Projects', 'Hackathons', 'Coding Challenges', 'Research Projects', 'Product Development', 'Innovation Competitions'],
-      },
-      {
         blockType: 'programDetails',
         badge: 'B.Tech Civil Engineering · Academic Framework',
         title: 'Program',

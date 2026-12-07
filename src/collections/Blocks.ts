@@ -19,7 +19,7 @@ import { IMAGE_UPLOAD_HINT } from '../lib/uploadRules'
  */
 
 // Reusable "label / title / highlight / para" header group used by
-// Courses, AISection, Certifications, Careers, WhyStudy sections.
+// Courses, AISection, Careers, WhyStudy sections.
 const sectionHeaderFields = (includePara = true): Field[] => [
   { name: 'label', type: 'text' },
   { name: 'title', type: 'text' },
@@ -221,33 +221,6 @@ export const AISectionBlock: Block = {
         { name: 'title', type: 'text', required: true },
         { name: 'desc', type: 'textarea' },
       ],
-    },
-  ],
-}
-
-export const CertificationsBlock: Block = {
-  slug: 'certifications',
-  labels: { singular: 'Certifications & Hands-On', plural: 'Certifications & Hands-On' },
-  fields: [
-    { name: 'header', type: 'group', fields: sectionHeaderFields(true) },
-    {
-      name: 'certificationAssociations',
-      type: 'array',
-      fields: [
-        { name: 'isMain', type: 'checkbox', label: 'Featured / main association' },
-        { name: 'badge', type: 'text', admin: { condition: (_, siblingData) => Boolean(siblingData?.isMain) } },
-        { name: 'name', type: 'text', required: true },
-        { name: 'desc', type: 'textarea' },
-      ],
-    },
-    {
-      name: 'handsOnItems',
-      type: 'text',
-      hasMany: true,
-      label: 'Hands-on learning list',
-      admin: {
-        description: 'Currently rendered as plain strings — flag with your dev if these should support icons/images later.',
-      },
     },
   ],
 }
@@ -602,7 +575,6 @@ export const CourseBlocks: Block[] = [
   OverviewBlock,
   CoursesGridBlock,
   AISectionBlock,
-  CertificationsBlock,
   CertificationLogosBlock,
   InternshipLogosBlock,
   PlacementLogosBlock,
