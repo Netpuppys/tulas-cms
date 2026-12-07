@@ -619,6 +619,35 @@ export interface Course {
             blockType: 'recruiters';
           }
         | {
+            items?:
+              | {
+                  question: string;
+                  /**
+                   * Type '/' for bullet lists, links, etc.
+                   */
+                  answer: {
+                    root: {
+                      type: string;
+                      children: {
+                        type: any;
+                        version: number;
+                        [k: string]: unknown;
+                      }[];
+                      direction: ('ltr' | 'rtl') | null;
+                      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                      indent: number;
+                      version: number;
+                    };
+                    [k: string]: unknown;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faq';
+          }
+        | {
             title: string;
             /**
              * Long-form content. Only the start shows until a visitor clicks "Read More". Type '/' for headings, lists, tables, etc. Tables can also be pasted directly.
@@ -1627,6 +1656,19 @@ export interface CoursesSelect<T extends boolean = true> {
               subtitle?: T;
               logos1?: T;
               logos2?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faq?:
+          | T
+          | {
+              items?:
+                | T
+                | {
+                    question?: T;
+                    answer?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };

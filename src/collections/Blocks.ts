@@ -484,6 +484,34 @@ export const ReadMoreBlock: Block = {
   ],
 }
 
+// "Frequently Asked Questions" section on the course page (also the page's
+// FAQPage schema for Google). When this block is present the website shows
+// exactly these questions; without it, the site falls back to FAQs found in
+// the Read More copy or to auto-written ones (tulas_rev lib/courseSeo.js).
+export const FaqBlock: Block = {
+  slug: 'faq',
+  labels: { singular: 'FAQs', plural: 'FAQs' },
+  fields: [
+    {
+      name: 'items',
+      type: 'array',
+      label: 'Questions',
+      minRows: 1,
+      labels: { singular: 'Question', plural: 'Questions' },
+      admin: { initCollapsed: true },
+      fields: [
+        { name: 'question', type: 'text', required: true },
+        {
+          name: 'answer',
+          type: 'richText',
+          required: true,
+          admin: { description: "Type '/' for bullet lists, links, etc." },
+        },
+      ],
+    },
+  ],
+}
+
 export const CourseBlocks: Block[] = [
   HeroBlock,
   OverviewBlock,
@@ -497,5 +525,6 @@ export const CourseBlocks: Block[] = [
   WhereCourseTakesBlock,
   WhyStudyBlock,
   RecruitersBlock,
+  FaqBlock,
   ReadMoreBlock,
 ]
