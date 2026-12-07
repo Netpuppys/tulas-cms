@@ -3,12 +3,29 @@ import { select } from 'payload/shared'
 import { SCHOOL_OPTIONS } from '../lib/schools'
 import { IMAGE_UPLOAD_HINT } from '../lib/uploadRules'
 
-const isSchoolEvent = (doc?: { school?: unknown; course?: unknown }) =>
-  Boolean(doc?.school) || (Array.isArray(doc?.course) && doc.course.length > 0)
+// Event Type values. School and Academic events are both scoped to a school
+// (and optionally some of its courses); Non-Academic events are campus-wide.
+export const EVENT_SCOPE = {
+  nonAcademic: 'non-academic',
+  school: 'school',
+  academic: 'academic',
+} as const
+
+type ScopeData = { eventScope?: string; school?: unknown; course?: unknown }
+
+const isSchoolScoped = (data?: ScopeData) =>
+  data?.eventScope === EVENT_SCOPE.school || data?.eventScope === EVENT_SCOPE.academic
+
+// Events saved before Event Type was stored only have school/course to go by.
+const legacyScope = (data?: ScopeData) =>
+  data?.school || (Array.isArray(data?.course) && data.course.length > 0)
+    ? EVENT_SCOPE.school
+    : EVENT_SCOPE.nonAcademic
 
 const validateSchool: SelectFieldSingleValidation = (value, options) => {
-  const { eventScope } = options.siblingData as { eventScope?: string }
-  if (!value && eventScope === 'school') return 'Pick a school, or set Event Type to Common Event.'
+  if (!value && isSchoolScoped(options.siblingData as ScopeData)) {
+    return 'Pick a school, or set Event Type to Non-Academic Event.'
+  }
   return select(value, options)
 }
 
@@ -20,7 +37,7 @@ export const Events: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'date', 'category', 'status'],
+    defaultColumns: ['title', 'date', 'eventScope', 'category', 'status'],
     group: 'Events',
     description:
       'Shown on the homepage "Upcoming Events" section (soonest 4) and the full /events page (all upcoming events).',
@@ -59,33 +76,30 @@ export const Events: CollectionConfig = {
     { name: 'location', type: 'text', admin: { description: 'e.g. "Innovation Hub, Block C". Optional.' } },
     { name: 'category', type: 'text', admin: { description: 'e.g. "Technical", "Cultural", "Sports". Optional.' } },
     {
-      // The radio editors actually use to scope an event. Virtual, because
-      // `school`/`course` already say everything: no school and no courses
-      // means Common, so events saved before this field existed need no
-      // migration and tulas_rev keeps reading the same two fields.
+      // Stored (not derived) because School and Academic events carry the
+      // same school/course data and only this field tells them apart.
+      // tulas_rev's /events page filters on it.
       name: 'eventScope',
       type: 'radio',
       label: 'Event Type',
-      virtual: true,
-      defaultValue: 'common',
+      defaultValue: EVENT_SCOPE.nonAcademic,
       options: [
-        { label: 'Common Event', value: 'common' },
-        { label: 'School', value: 'school' },
+        { label: 'Non-Academic Event', value: EVENT_SCOPE.nonAcademic },
+        { label: 'School', value: EVENT_SCOPE.school },
+        { label: 'Academic Event', value: EVENT_SCOPE.academic },
       ],
       admin: {
-        // Virtual fields are read-only in the admin unless told otherwise.
-        readOnly: false,
         layout: 'horizontal',
-        // Not stored, so there's nothing for a list filter to query.
-        disableListFilter: true,
         description:
-          'Common Event is campus-wide. School scopes it to a school, or to specific courses in that school.',
+          'Non-Academic Event is campus-wide. School and Academic Event scope it to a school, or to specific courses in that school.',
       },
       hooks: {
-        afterRead: [({ siblingData }) => (isSchoolEvent(siblingData) ? 'school' : 'common')],
+        afterRead: [({ value, siblingData }) => value || legacyScope(siblingData)],
         beforeValidate: [
+          // Only on an explicit Non-Academic: a partial update that leaves
+          // Event Type out mustn't wipe the school/courses.
           ({ siblingData }) => {
-            if (siblingData?.eventScope === 'common') {
+            if (siblingData?.eventScope === EVENT_SCOPE.nonAcademic) {
               siblingData.school = null
               siblingData.course = []
             }
@@ -100,12 +114,11 @@ export const Events: CollectionConfig = {
       options: [...SCHOOL_OPTIONS],
       validate: validateSchool,
       admin: {
-        condition: (_, siblingData) => siblingData?.eventScope === 'school',
+        condition: (_, siblingData) => isSchoolScoped(siblingData),
         description: 'Scopes this event to every course in this school, or pick specific courses below to narrow it down further.',
       },
     },
     {
-     
       name: 'course',
       type: 'relationship',
       relationTo: 'courses',
@@ -116,7 +129,7 @@ export const Events: CollectionConfig = {
         return school ? { department: { equals: school } } : true
       },
       admin: {
-        condition: (_, siblingData) => siblingData?.eventScope === 'school' && Boolean(siblingData?.school),
+        condition: (_, siblingData) => isSchoolScoped(siblingData) && Boolean(siblingData?.school),
         description:
           'Select one or more specific courses, e.g. only "BBA Business Analytics" instead of the whole School. Leave empty to apply to every course in the School above.',
       },

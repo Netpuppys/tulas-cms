@@ -365,9 +365,6 @@ export interface Course {
             description1?: string | null;
             description2?: string | null;
             quote?: string | null;
-            /**
-             * The website always shows this table with the column titles Courses | Duration | Eligibility. Add one row per course.
-             */
             table?: {
               rows?:
                 | {
@@ -694,9 +691,9 @@ export interface Event {
    */
   category?: string | null;
   /**
-   * Common Event is campus-wide. School scopes it to a school, or to specific courses in that school.
+   * Non-Academic Event is campus-wide. School and Academic Event scope it to a school, or to specific courses in that school.
    */
-  eventScope?: ('common' | 'school') | null;
+  eventScope?: ('non-academic' | 'school' | 'academic') | null;
   /**
    * Scopes this event to every course in this school, or pick specific courses below to narrow it down further.
    */
