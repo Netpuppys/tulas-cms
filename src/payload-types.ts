@@ -431,7 +431,6 @@ export interface Course {
             tags?: string[] | null;
             roadmap?:
               | {
-                  num: string;
                   title: string;
                   desc?: string | null;
                   id?: string | null;
@@ -489,10 +488,6 @@ export interface Course {
             highlight?: string | null;
             tabs?:
               | {
-                  /**
-                   * e.g. "01" — shown as a small badge next to the tab label.
-                   */
-                  num?: string | null;
                   label: string;
                   type: 'bullet' | 'bulletWithLabels' | 'table';
                   bulletItems?: string[] | null;
@@ -1527,7 +1522,6 @@ export interface CoursesSelect<T extends boolean = true> {
               roadmap?:
                 | T
                 | {
-                    num?: T;
                     title?: T;
                     desc?: T;
                     id?: T;
@@ -1571,7 +1565,6 @@ export interface CoursesSelect<T extends boolean = true> {
               tabs?:
                 | T
                 | {
-                    num?: T;
                     label?: T;
                     type?: T;
                     bulletItems?: T;

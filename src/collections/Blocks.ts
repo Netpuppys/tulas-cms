@@ -216,8 +216,9 @@ export const AISectionBlock: Block = {
     {
       name: 'roadmap',
       type: 'array',
+      // Step numbers (01, 02, …) are worked out by the website from each
+      // step's position, so reordering steps here renumbers them.
       fields: [
-        { name: 'num', type: 'text', required: true },
         { name: 'title', type: 'text', required: true },
         { name: 'desc', type: 'textarea' },
       ],
@@ -326,8 +327,9 @@ export const ProgramDetailsBlock: Block = {
       type: 'array',
       minRows: 1,
       labels: { singular: 'Tab', plural: 'Tabs' },
+      // Tab numbers (01, 02, …) are worked out by the website from each
+      // tab's position, so reordering tabs here renumbers them.
       fields: [
-        { name: 'num', type: 'text', admin: { description: 'e.g. "01" — shown as a small badge next to the tab label.' } },
         { name: 'label', type: 'text', required: true },
         {
           name: 'type',
