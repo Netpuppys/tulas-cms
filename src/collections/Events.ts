@@ -74,7 +74,23 @@ export const Events: CollectionConfig = {
     },
     { name: 'timeline', type: 'text', admin: { description: 'e.g. "10:00 AM – 6:00 PM". Optional.' } },
     { name: 'location', type: 'text', admin: { description: 'e.g. "Innovation Hub, Block C". Optional.' } },
-    { name: 'category', type: 'text', admin: { description: 'e.g. "Technical", "Cultural", "Sports". Optional.' } },
+    {
+      // Drives the filters on tulas_rev's /events page, which matches these
+      // values (see AllEvent.jsx).
+      name: 'category',
+      type: 'select',
+      options: [
+        { label: 'Sports', value: 'Sports' },
+        { label: 'Extra Curricular', value: 'Extra Curricular' },
+        { label: 'Placements', value: 'Placement' },
+      ],
+      admin: { description: 'Which filter on the /events page shows this event. Optional.' },
+      // Some older events store '', which a select rejects on save.
+      hooks: {
+        beforeValidate: [({ value }) => (value === '' ? null : value)],
+        afterRead: [({ value }) => (value === '' ? null : value)],
+      },
+    },
     {
       // Stored (not derived) because School and Academic events carry the
       // same school/course data and only this field tells them apart.

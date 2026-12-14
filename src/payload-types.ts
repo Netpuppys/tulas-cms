@@ -729,9 +729,9 @@ export interface Event {
    */
   location?: string | null;
   /**
-   * e.g. "Technical", "Cultural", "Sports". Optional.
+   * Which filter on the /events page shows this event. Optional.
    */
-  category?: string | null;
+  category?: ('Sports' | 'Extra Curricular' | 'Placement') | null;
   /**
    * Non-Academic Event is campus-wide. School and Academic Event scope it to a school, or to specific courses in that school.
    */
