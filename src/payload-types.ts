@@ -735,7 +735,7 @@ export interface Event {
   /**
    * Non-Academic Event is campus-wide. School and Academic Event scope it to a school, or to specific courses in that school.
    */
-  eventScope?: ('non-academic' | 'school' | 'academic') | null;
+  eventScope?: ('non-academic' | 'school' | 'academic' | 'placement') | null;
   /**
    * Scopes this event to every course in this school, or pick specific courses below to narrow it down further.
    */
