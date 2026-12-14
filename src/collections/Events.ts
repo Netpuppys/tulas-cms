@@ -3,8 +3,9 @@ import { select } from 'payload/shared'
 import { SCHOOL_OPTIONS } from '../lib/schools'
 import { IMAGE_UPLOAD_HINT } from '../lib/uploadRules'
 
-// Event Type values. School, Academic and Placement events are scoped to a school
-// (and optionally some of its courses); Non-Academic events are campus-wide.
+// Event Type values. School, Extra Curricular ('academic') and Placement events
+// are scoped to a school (and optionally some of its courses); Sports
+// ('non-academic') events are campus-wide. Stored values keep their old names.
 export const EVENT_SCOPE = {
   nonAcademic: 'non-academic',
   school: 'school',
@@ -27,7 +28,7 @@ const legacyScope = (data?: ScopeData) =>
 
 const validateSchool: SelectFieldSingleValidation = (value, options) => {
   if (!value && isSchoolScoped(options.siblingData as ScopeData)) {
-    return 'Pick a school, or set Event Type to Non-Academic Event.'
+    return 'Pick a school, or set Event Type to Sports.'
   }
   return select(value, options)
 }
@@ -103,15 +104,15 @@ export const Events: CollectionConfig = {
       label: 'Event Type',
       defaultValue: EVENT_SCOPE.nonAcademic,
       options: [
-        { label: 'Non-Academic Event', value: EVENT_SCOPE.nonAcademic },
+        { label: 'Sports', value: EVENT_SCOPE.nonAcademic },
         { label: 'School', value: EVENT_SCOPE.school },
-        { label: 'Academic Event', value: EVENT_SCOPE.academic },
+        { label: 'Extra Curricular', value: EVENT_SCOPE.academic },
         { label: 'Placement', value: EVENT_SCOPE.placement },
       ],
       admin: {
         layout: 'horizontal',
         description:
-          'Non-Academic Event is campus-wide. School, Academic Event and Placement scope it to a school, or to specific courses in that school.',
+          'Sports is campus-wide. School, Extra Curricular and Placement scope it to a school, or to specific courses in that school.',
       },
       hooks: {
         afterRead: [({ value, siblingData }) => value || legacyScope(siblingData)],
