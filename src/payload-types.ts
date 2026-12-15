@@ -711,10 +711,6 @@ export interface Event {
    * Short summary shown on the /events card. Optional.
    */
   description?: string | null;
-  /**
-   * e.g. "Dept. of Computer Science". Optional.
-   */
-  author?: string | null;
   date: string;
   /**
    * Only needed if the event spans more than one day. Leave empty for single-day events.
@@ -1884,7 +1880,6 @@ export interface AcademicNotificationsSelect<T extends boolean = true> {
 export interface EventsSelect<T extends boolean = true> {
   title?: T;
   description?: T;
-  author?: T;
   date?: T;
   endDate?: T;
   timeline?: T;

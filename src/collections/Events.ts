@@ -52,7 +52,6 @@ export const Events: CollectionConfig = {
   fields: [
     { name: 'title', type: 'text', required: true },
     { name: 'description', type: 'textarea', admin: { description: 'Short summary shown on the /events card. Optional.' } },
-    { name: 'author', type: 'text', label: 'Organizer', admin: { description: 'e.g. "Dept. of Computer Science". Optional.' } },
     {
       name: 'date',
       type: 'date',
