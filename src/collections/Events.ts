@@ -86,6 +86,9 @@ export const Events: CollectionConfig = {
         { label: 'Sports', value: 'Sports' },
         { label: 'Extra Curricular', value: 'Extra Curricular' },
         { label: 'Placements', value: 'Placement' },
+        { label: 'Alumni Talk', value: 'Alumni Talk' },
+        { label: 'Leaders (Fireside Chat)', value: 'Leaders (Fireside Chat)' },
+        { label: 'Artist & Celebs', value: 'Artist & Celebs' },
       ],
       admin: { description: 'Which filter on the /events page shows this event. Optional.' },
       // Some older events store '', which a select rejects on save.

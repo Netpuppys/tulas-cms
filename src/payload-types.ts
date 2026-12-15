@@ -727,7 +727,7 @@ export interface Event {
   /**
    * Which filter on the /events page shows this event. Optional.
    */
-  category?: ('Sports' | 'Extra Curricular' | 'Placement') | null;
+  category?: ('Sports' | 'Extra Curricular' | 'Placement' | 'Alumni Talk' | 'Leaders (Fireside Chat)' | 'Artist & Celebs') | null;
   /**
    * Non-Academic Event is campus-wide. School and Academic Event scope it to a school, or to specific courses in that school.
    */
