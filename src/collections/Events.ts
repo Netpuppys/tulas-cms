@@ -1,11 +1,12 @@
 import type { CollectionConfig, SelectFieldSingleValidation } from 'payload'
 import { select } from 'payload/shared'
+import { EVENT_CATEGORIES } from '../lib/eventCategories'
 import { SCHOOL_OPTIONS } from '../lib/schools'
 import { IMAGE_UPLOAD_HINT } from '../lib/uploadRules'
 
 // Event Type values. School, Extra Curricular ('academic') and Placement events
-// are scoped to a school (and optionally some of its courses); Sports
-// ('non-academic') events are campus-wide. Stored values keep their old names.
+// must have a school (and optionally some of its courses); for Sports
+// ('non-academic') events it is optional. Stored values keep their old names.
 export const EVENT_SCOPE = {
   nonAcademic: 'non-academic',
   school: 'school',
@@ -82,18 +83,9 @@ export const Events: CollectionConfig = {
     { name: 'timeline', type: 'text', admin: { description: 'e.g. "10:00 AM – 6:00 PM". Optional.' } },
     { name: 'location', type: 'text', admin: { description: 'e.g. "Innovation Hub, Block C". Optional.' } },
     {
-      // Drives the filters on tulas_rev's /events page, which matches these
-      // values (see AllEvent.jsx).
       name: 'category',
       type: 'select',
-      options: [
-        { label: 'Sports', value: 'Sports' },
-        { label: 'Extra Curricular', value: 'Extra Curricular' },
-        { label: 'Placements', value: 'Placement' },
-        { label: 'Alumni Talk', value: 'Alumni Talk' },
-        { label: 'Leaders (Fireside Chat)', value: 'Leaders (Fireside Chat)' },
-        { label: 'Artist & Celebs', value: 'Artist & Celebs' },
-      ],
+      options: [...EVENT_CATEGORIES],
       admin: { description: 'Which filter on the /events page shows this event. Optional.' },
       // Some older events store '', which a select rejects on save.
       hooks: {
@@ -118,20 +110,10 @@ export const Events: CollectionConfig = {
       admin: {
         layout: 'horizontal',
         description:
-          'Sports is campus-wide. School, Extra Curricular and Placement scope it to a school, or to specific courses in that school.',
+          'School, Extra Curricular and Placement need a school. For Sports it is optional.',
       },
       hooks: {
         afterRead: [({ value, siblingData }) => value || legacyScope(siblingData)],
-        beforeValidate: [
-          // Only on an explicit Non-Academic: a partial update that leaves
-          // Event Type out mustn't wipe the school/courses.
-          ({ siblingData }) => {
-            if (siblingData?.eventScope === EVENT_SCOPE.nonAcademic) {
-              siblingData.school = null
-              siblingData.course = []
-            }
-          },
-        ],
       },
     },
     {
@@ -141,8 +123,8 @@ export const Events: CollectionConfig = {
       options: [...SCHOOL_OPTIONS],
       validate: validateSchool,
       admin: {
-        condition: (_, siblingData) => isSchoolScoped(siblingData),
-        description: 'Scopes this event to every course in this school, or pick specific courses below to narrow it down further.',
+        description:
+          'Scopes this event to every course in this school, or pick specific courses below to narrow it down further. Leave empty for a campus-wide event.',
       },
     },
     {
@@ -156,7 +138,7 @@ export const Events: CollectionConfig = {
         return school ? { department: { equals: school } } : true
       },
       admin: {
-        condition: (_, siblingData) => isSchoolScoped(siblingData) && Boolean(siblingData?.school),
+        condition: (_, siblingData) => Boolean(siblingData?.school),
         description:
           'Select one or more specific courses, e.g. only "BBA Business Analytics" instead of the whole School. Leave empty to apply to every course in the School above.',
       },

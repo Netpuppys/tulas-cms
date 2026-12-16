@@ -4,8 +4,8 @@ export type EventSharing = Record<string, string[]>
 
 export const ALL_COURSES = 'all'
 
-export const shareKey = (type: string, school: string, course: string) =>
-  `${type}|${school}|${course}`
+export const shareKey = (category: string, school: string, course: string) =>
+  `${category}|${school}|${course}`
 
 // Adds the events shared into a course page to its `events` join, which
 // otherwise only holds events that name the course. Only what visitors are sent
@@ -18,8 +18,8 @@ export const addSharedEvents: CollectionAfterReadHook = async ({ doc, req }) => 
   const shared: Where[] = Object.entries(sharing)
     .filter(([, targets]) => targets.includes(String(doc.id)))
     .map(([key]) => {
-      const [type, school, course] = key.split('|')
-      const and: Where[] = [{ eventScope: { equals: type } }, { school: { equals: school } }]
+      const [category, school, course] = key.split('|')
+      const and: Where[] = [{ category: { equals: category } }, { school: { equals: school } }]
       if (course !== ALL_COURSES) and.push({ course: { equals: course } })
       return { and }
     })

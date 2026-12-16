@@ -4,10 +4,11 @@ import { toast, useConfig, useListQuery } from '@payloadcms/ui'
 import type { Where } from 'payload'
 import React, { useEffect, useState } from 'react'
 
+import { EVENT_CATEGORIES } from '../lib/eventCategories'
 import { ALL_COURSES, type EventSharing, shareKey } from '../lib/eventSharingHooks'
 import { SCHOOL_OPTIONS } from '../lib/schools'
 
-// Until an Event Type is picked only the cards are shown; searching or using the
+// Until a category is picked only the cards are shown; searching or using the
 // Filters panel still brings the table up.
 const HIDE_TABLE = `
 .collection-list--events .collection-list__tables,
@@ -29,25 +30,27 @@ const styles = {
 } satisfies Record<string, React.CSSProperties>
 
 type CoursePage = { id: string; title: string; navLabel?: string; department?: string; level?: string }
-type EventRow = { eventScope?: string; school?: string; course?: (string | { id: string })[] }
+type EventRow = { category?: string | null; school?: string; course?: (string | { id: string })[] }
 
-// Sports events are campus-wide, so they have no school or course step.
-const SPORTS = 'non-academic'
-const TYPES = [
-  { value: SPORTS, label: 'Sports' },
-  { value: 'school', label: 'School' },
-  { value: 'academic', label: 'Extra Curricular' },
-  { value: 'placement', label: 'Placement' },
-]
+// Events saved without a category get a card of their own, so none are hidden.
+const NONE = 'none'
+const CATEGORIES = [...EVENT_CATEGORIES, { value: NONE, label: 'No category' }]
 
 const nameOf = (page: CoursePage) => page.navLabel || page.title
 
 // The selection is read back from the list query, so it survives a reload.
 function readFilter(where: Where | undefined) {
   const clauses = (where?.or?.[0]?.and ?? (where ? [where] : [])) as Where[]
-  const equals = (field: string) =>
-    (clauses.find((clause) => clause[field])?.[field] as { equals?: string } | undefined)?.equals
-  return { type: equals('eventScope'), school: equals('school'), course: equals('course') }
+  const find = (field: string) =>
+    clauses.find((clause) => clause[field])?.[field] as
+      | { equals?: string; exists?: boolean | string }
+      | undefined
+  const category = find('category')
+  return {
+    type: category && 'exists' in category ? NONE : category?.equals,
+    school: find('school')?.equals,
+    course: find('course')?.equals,
+  }
 }
 
 export default function EventCardsFilter() {
@@ -71,7 +74,7 @@ export default function EventCardsFilter() {
       `/courses?where[status][equals]=published&limit=500&depth=0&sort=title&joins=false&${select(['title', 'navLabel', 'department', 'level'])}`,
     ).then((json) => setPages(json?.docs ?? []))
     void get(
-      `/events?pagination=false&depth=0&draft=true&${select(['eventScope', 'school', 'course'])}`,
+      `/events?pagination=false&depth=0&draft=true&${select(['category', 'school', 'course'])}`,
     ).then((json) => json && setEvents(json.docs))
   }, [apiRoute])
 
@@ -79,7 +82,9 @@ export default function EventCardsFilter() {
 
   const select = (nextType: string, nextSchool?: string, nextCourse?: string) => {
     setOpenCard(null)
-    const and: Where[] = [{ eventScope: { equals: nextType } }]
+    const and: Where[] = [
+      { category: nextType === NONE ? { exists: false } : { equals: nextType } },
+    ]
     if (nextSchool) and.push({ school: { equals: nextSchool } })
     if (nextCourse) and.push({ course: { equals: nextCourse } })
     void refineListData({ where: { or: [{ and }] } })
@@ -88,7 +93,7 @@ export default function EventCardsFilter() {
   const count = (t: string, s?: string, c?: string) =>
     events?.filter(
       (event) =>
-        event.eventScope === t &&
+        (t === NONE ? !event.category : event.category === t) &&
         (!s || event.school === s) &&
         (!c || event.course?.some((x) => (typeof x === 'string' ? x : x.id) === c)),
     ).length ?? '…'
@@ -171,7 +176,7 @@ export default function EventCardsFilter() {
   )
 
   const schoolPages = pages.filter((page) => page.department === school)
-  const typeLabel = TYPES.find((t) => t.value === type)?.label
+  const typeLabel = CATEGORIES.find((t) => t.value === type)?.label
 
   return (
     <div style={styles.wrap}>
@@ -179,7 +184,7 @@ export default function EventCardsFilter() {
 
       {type && (
         <div style={styles.trail}>
-          {crumb('All types', () => void refineListData({ where: {} }))}
+          {crumb('All categories', () => void refineListData({ where: {} }))}
           {crumb(typeLabel ?? type, () => select(type))}
           {school && crumb(school, () => select(type, school))}
         </div>
@@ -187,10 +192,11 @@ export default function EventCardsFilter() {
 
       <div style={styles.grid}>
         {!type &&
-          TYPES.map((t) => card(t.value, t.label, count(t.value), false, () => select(t.value)))}
+          CATEGORIES.filter((t) => t.value !== NONE || Number(count(NONE)) > 0).map((t) =>
+            card(t.value, t.label, count(t.value), false, () => select(t.value)),
+          )}
 
         {type &&
-          type !== SPORTS &&
           !school &&
           SCHOOL_OPTIONS.map(({ value, label }) =>
             card(value, label, count(type, value), false, () => select(type, value)),
@@ -204,7 +210,7 @@ export default function EventCardsFilter() {
               count(type, school),
               !course,
               () => select(type, school),
-              { key: shareKey(type, school, ALL_COURSES), targets: schoolPages },
+              type === NONE ? undefined : { key: shareKey(type, school, ALL_COURSES), targets: schoolPages },
             )}
             {schoolPages.map((page) =>
               card(
@@ -213,11 +219,13 @@ export default function EventCardsFilter() {
                 count(type, school, page.id),
                 course === page.id,
                 () => select(type, school, page.id),
-                {
-                  key: shareKey(type, school, page.id),
-                  // Same school and same level (UG/PG), never the course itself.
-                  targets: schoolPages.filter((p) => p.id !== page.id && p.level === page.level),
-                },
+                type === NONE
+                  ? undefined
+                  : {
+                      key: shareKey(type, school, page.id),
+                      // Same school and same level (UG/PG), never the course itself.
+                      targets: schoolPages.filter((p) => p.id !== page.id && p.level === page.level),
+                    },
               ),
             )}
           </>
