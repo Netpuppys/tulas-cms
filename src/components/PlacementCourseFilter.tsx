@@ -4,7 +4,7 @@ import { useConfig, useListQuery } from '@payloadcms/ui'
 import type { Where } from 'payload'
 import React, { useEffect, useState } from 'react'
 
-import { PLACEMENT_SCHOOLS } from '../lib/placementSchools'
+import { PLACEMENT_COURSE_OPTIONS } from '../lib/placementCourses'
 
 const TIERS = [
   { value: 'tier-1', label: 'Tier 1' },
@@ -13,7 +13,7 @@ const TIERS = [
   { value: 'normal', label: 'Normal' },
 ]
 
-// Until a school is picked only the cards are shown; searching or using the
+// Until a course is picked only the cards are shown; searching or using the
 // Filters panel still brings the table up.
 const HIDE_TABLE = `
 .collection-list--placements .collection-list__tables,
@@ -34,14 +34,13 @@ const styles = {
 // The filter is read back from the list query, so it survives a reload and
 // stays in step with Payload's own Filters panel.
 function readFilter(where: Where | undefined) {
-  const clauses = (where?.or?.[0]?.and ?? (where ? [where] : [])) as Record<string, any>[]
-  const find = (field: string) => clauses.find((clause) => clause[field])?.[field]
-  const course = find('course')
-  const courses: string[] = course ? [course.in ?? course.equals].flat().join(',').split(',') : []
-  return { courses, tier: find('tier')?.equals as string | undefined }
+  const clauses = (where?.or?.[0]?.and ?? (where ? [where] : [])) as Where[]
+  const equals = (field: string) =>
+    (clauses.find((clause) => clause[field])?.[field] as { equals?: string } | undefined)?.equals
+  return { course: equals('course'), tier: equals('tier') }
 }
 
-export default function PlacementSchoolFilter() {
+export default function PlacementCourseFilter() {
   const { config } = useConfig()
   const { query, refineListData } = useListQuery()
   const [counts, setCounts] = useState<Record<string, number>>({})
@@ -50,12 +49,11 @@ export default function PlacementSchoolFilter() {
   useEffect(() => {
     let active = true
     void Promise.all(
-      PLACEMENT_SCHOOLS.filter((s) => s.courses.length).map(async (s) => {
-        const values = s.courses.map((c) => c.value).join(',')
-        const res = await fetch(`${apiRoute}/placements/count?where[course][in]=${values}`, {
+      PLACEMENT_COURSE_OPTIONS.map(async ({ value }) => {
+        const res = await fetch(`${apiRoute}/placements/count?where[course][equals]=${value}`, {
           credentials: 'include',
         })
-        return [s.name, res.ok ? (await res.json()).totalDocs : undefined]
+        return [value, res.ok ? (await res.json()).totalDocs : undefined]
       }),
     ).then((entries) => {
       if (active) setCounts(Object.fromEntries(entries))
@@ -65,13 +63,10 @@ export default function PlacementSchoolFilter() {
     }
   }, [apiRoute])
 
-  const { courses, tier } = readFilter(query.where)
-  const school = PLACEMENT_SCHOOLS.find(
-    (s) => courses.length > 0 && courses.every((v) => s.courses.some((c) => c.value === v)),
-  )
+  const { course, tier } = readFilter(query.where)
 
-  const apply = (nextCourses: string[], nextTier?: string) => {
-    const and: Where[] = [{ course: { in: nextCourses } }]
+  const apply = (nextCourse: string, nextTier?: string) => {
+    const and: Where[] = [{ course: { equals: nextCourse } }]
     if (nextTier) and.push({ tier: { equals: nextTier } })
     void refineListData({ where: { or: [{ and }] } })
   }
@@ -88,50 +83,28 @@ export default function PlacementSchoolFilter() {
     </button>
   )
 
-  const allCourses = school?.courses.map((c) => c.value) ?? []
-
   return (
     <div style={styles.wrap}>
       {!query.where && !query.search && <style>{HIDE_TABLE}</style>}
       <div style={styles.grid}>
-        {PLACEMENT_SCHOOLS.map((s) => (
+        {PLACEMENT_COURSE_OPTIONS.map(({ value, label }) => (
           <button
-            key={s.name}
+            key={value}
             type="button"
-            aria-pressed={school?.name === s.name}
-            disabled={!s.courses.length}
-            onClick={() => apply(s.courses.map((c) => c.value))}
-            style={{
-              ...styles.card,
-              ...(school?.name === s.name ? styles.active : {}),
-              ...(s.courses.length ? {} : { opacity: 0.5, cursor: 'default' }),
-            }}
+            aria-pressed={course === value}
+            onClick={() => apply(value)}
+            style={{ ...styles.card, ...(course === value ? styles.active : {}) }}
           >
-            <span style={styles.name}>{s.name}</span>
-            <span style={styles.sub}>
-              {s.courses.length ? s.courses.map((c) => c.label).join(' · ') : 'No placement courses'}
-            </span>
-            <span style={styles.sub}>
-              {s.courses.length ? (counts[s.name] ?? '…') : 0} placements
-            </span>
+            <span style={styles.name}>{label}</span>
+            <span style={styles.sub}>{counts[value] ?? '…'} placements</span>
           </button>
         ))}
       </div>
-      {school && (
-        <>
-          <div style={styles.row}>
-            {chip('all', 'All courses', courses.length === allCourses.length, () => apply(allCourses, tier))}
-            {school.courses.map((c) =>
-              chip(c.value, c.label, courses.length === 1 && courses[0] === c.value, () =>
-                apply([c.value], tier),
-              ),
-            )}
-          </div>
-          <div style={styles.row}>
-            {chip('all', 'All tiers', !tier, () => apply(courses))}
-            {TIERS.map((t) => chip(t.value, t.label, tier === t.value, () => apply(courses, t.value)))}
-          </div>
-        </>
+      {course && (
+        <div style={styles.row}>
+          {chip('all', 'All tiers', !tier, () => apply(course))}
+          {TIERS.map((t) => chip(t.value, t.label, tier === t.value, () => apply(course, t.value)))}
+        </div>
       )}
     </div>
   )

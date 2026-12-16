@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { PLACEMENT_COURSE_OPTIONS } from '../lib/placementCourses'
 import { IMAGE_UPLOAD_HINT } from '../lib/uploadRules'
 
 // Individual placed-student records powering the /placement page's
@@ -19,9 +20,9 @@ export const Placements: CollectionConfig = {
     useAsTitle: 'studentName',
     defaultColumns: ['studentName', 'course', 'company', 'package', 'tier', 'status'],
     group: 'Placements',
-    // School cards above the list - pick a school to see its placements.
+    // Course cards above the list - pick a course to see its placements.
     components: {
-      beforeListTable: ['/components/PlacementSchoolFilter#default'],
+      beforeListTable: ['/components/PlacementCourseFilter#default'],
     },
     description:
       'One record per placed student. Shown in the course sections on /placement and the Tier 1 / Tier 2 / Popular / Normal breakdown on each course\'s "View All Placements" page.',
@@ -49,17 +50,7 @@ export const Placements: CollectionConfig = {
       type: 'select',
       required: true,
       index: true, // filtered on every /placement/<course> page load
-      options: [
-        { label: 'BTech CSE', value: 'btech-cse' },
-        { label: 'BTech Core Branches', value: 'btech-core' },
-        { label: 'BBA', value: 'bba' },
-        { label: 'BCA', value: 'bca' },
-        { label: 'B.Com', value: 'bcom' },
-        { label: 'MBA', value: 'mba' },
-        { label: 'B.Sc Agriculture', value: 'bsc-agriculture' },
-        { label: 'BAJMC', value: 'bajmc' },
-        { label: 'MCA', value: 'mca' },
-      ],
+      options: [...PLACEMENT_COURSE_OPTIONS],
       admin: { description: 'Which of the 9 placement course sections this student appears under.' },
     },
     { name: 'company', type: 'text', required: true, admin: { description: 'Recruiting company, e.g. "TCS".' } },
