@@ -113,9 +113,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'home-intro': HomeIntro;
+    'placement-sharing': PlacementSharing;
   };
   globalsSelect: {
     'home-intro': HomeIntroSelect<false> | HomeIntroSelect<true>;
+    'placement-sharing': PlacementSharingSelect<false> | PlacementSharingSelect<true>;
   };
   locale: null;
   widgets: {
@@ -727,9 +729,11 @@ export interface Event {
   /**
    * Which filter on the /events page shows this event. Optional.
    */
-  category?: ('Sports' | 'Extra Curricular' | 'Placement' | 'Alumni Talk' | 'Leaders (Fireside Chat)' | 'Artist & Celebs') | null;
+  category?:
+    | ('Sports' | 'Extra Curricular' | 'Placement' | 'Alumni Talk' | 'Leaders (Fireside Chat)' | 'Artist & Celebs')
+    | null;
   /**
-   * Non-Academic Event is campus-wide. School and Academic Event scope it to a school, or to specific courses in that school.
+   * Sports is campus-wide. School, Extra Curricular and Placement scope it to a school, or to specific courses in that school.
    */
   eventScope?: ('non-academic' | 'school' | 'academic' | 'placement') | null;
   /**
@@ -2015,6 +2019,24 @@ export interface HomeIntro {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "placement-sharing".
+ */
+export interface PlacementSharing {
+  id: string;
+  shares?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home-intro_select".
  */
 export interface HomeIntroSelect<T extends boolean = true> {
@@ -2023,6 +2045,16 @@ export interface HomeIntroSelect<T extends boolean = true> {
   intro?: T;
   more?: T;
   credentials?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "placement-sharing_select".
+ */
+export interface PlacementSharingSelect<T extends boolean = true> {
+  shares?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { PLACEMENT_COURSE_OPTIONS } from '../lib/placementCourses'
+import { addSharedCopies, includeSharedCourses } from '../lib/placementSharingHooks'
 import { IMAGE_UPLOAD_HINT } from '../lib/uploadRules'
 
 // Individual placed-student records powering the /placement page's
@@ -26,6 +27,10 @@ export const Placements: CollectionConfig = {
     },
     description:
       'One record per placed student. Shown in the course sections on /placement and the Tier 1 / Tier 2 / Popular / Normal breakdown on each course\'s "View All Placements" page.',
+  },
+  hooks: {
+    beforeOperation: [includeSharedCourses],
+    afterOperation: [addSharedCopies],
   },
   versions: {
     drafts: true,

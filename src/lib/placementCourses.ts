@@ -10,3 +10,22 @@ export const PLACEMENT_COURSE_OPTIONS = [
   { label: 'BAJMC', value: 'bajmc' },
   { label: 'MCA', value: 'mca' },
 ] as const
+
+export type CourseSharing = Record<string, string[]>
+
+// Courses in the same group belong to the same school.
+const SCHOOL_GROUPS = [
+  ['mba', 'bba', 'bcom'],
+  ['btech-cse', 'btech-core'],
+  ['bca', 'mca'],
+  ['bajmc'],
+  ['bsc-agriculture'],
+]
+
+/** The other courses of this course's school. */
+export const sameSchoolCourses = (course: string): string[] =>
+  SCHOOL_GROUPS.find((group) => group.includes(course))?.filter((c) => c !== course) ?? []
+
+/** Courses whose placements are also shown under `course`. */
+export const sharedInto = (sharing: CourseSharing, course: string): string[] =>
+  sameSchoolCourses(course).filter((source) => sharing[source]?.includes(course))
