@@ -28,7 +28,8 @@ const legacyScope = (data?: ScopeData) =>
     : EVENT_SCOPE.nonAcademic
 
 const validateSchool: SelectFieldSingleValidation = (value, options) => {
-  if (!value && isSchoolScoped(options.siblingData as ScopeData)) {
+  const data = options.siblingData as ScopeData & { category?: string }
+  if (!value && (isSchoolScoped(data) || data?.category === 'School')) {
     return 'Pick a school, or set Event Type to Sports.'
   }
   return select(value, options)

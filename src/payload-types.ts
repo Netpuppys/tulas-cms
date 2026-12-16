@@ -732,7 +732,7 @@ export interface Event {
    * Which filter on the /events page shows this event. Optional.
    */
   category?:
-    | ('Sports' | 'Extra Curricular' | 'Placement' | 'Alumni Talk' | 'Leaders (Fireside Chat)' | 'Artist & Celebs')
+    | ('Sports' | 'School' | 'Extra Curricular' | 'Placement' | 'Alumni Talk' | 'Leaders (Fireside Chat)' | 'Artist & Celebs')
     | null;
   /**
    * Sports is campus-wide. School, Extra Curricular and Placement scope it to a school, or to specific courses in that school.
