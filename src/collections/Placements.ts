@@ -19,6 +19,10 @@ export const Placements: CollectionConfig = {
     useAsTitle: 'studentName',
     defaultColumns: ['studentName', 'course', 'company', 'package', 'tier', 'status'],
     group: 'Placements',
+    // School cards above the list - pick a school to see its placements.
+    components: {
+      beforeListTable: ['/components/PlacementSchoolFilter#default'],
+    },
     description:
       'One record per placed student. Shown in the course sections on /placement and the Tier 1 / Tier 2 / Popular / Normal breakdown on each course\'s "View All Placements" page.',
   },
