@@ -1,4 +1,4 @@
-import { addSchoolEvents } from '../lib/eventSharingHooks'
+import { addSharedEvents } from '../lib/eventSharingHooks'
 import type { CollectionConfig } from 'payload'
 import { CourseBlocks } from './Blocks'
 import { publishedOrLoggedIn } from '../access/publishedOrLoggedIn'
@@ -221,7 +221,7 @@ export const Courses: CollectionConfig = {
   hooks: {
     // Logo sections set to "Same as another course" - see resolveLogoSources.ts.
     beforeChange: [cleanLogoSources],
-    afterRead: [resolveLogoSources, addSchoolEvents],
+    afterRead: [resolveLogoSources, addSharedEvents],
     beforeValidate: [
       ({ data }) => {
         if (data?.slug && typeof data.slug === 'string' && data.slug.includes('/')) {

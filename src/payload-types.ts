@@ -2025,7 +2025,7 @@ export interface HomeIntro {
  */
 export interface EventSharing {
   id: string;
-  pages?:
+  shares?:
     | {
         [k: string]: unknown;
       }
@@ -2074,7 +2074,7 @@ export interface HomeIntroSelect<T extends boolean = true> {
  * via the `definition` "event-sharing_select".
  */
 export interface EventSharingSelect<T extends boolean = true> {
-  pages?: T;
+  shares?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

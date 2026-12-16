@@ -43,9 +43,9 @@ export const Events: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'date', 'eventScope', 'category', 'status'],
     group: 'Events',
-    // School cards above the list - pick one to see its events.
+    // Event Type > School > Course cards above the list.
     components: {
-      beforeListTable: ['/components/EventSchoolFilter#default'],
+      beforeListTable: ['/components/EventCardsFilter#default'],
     },
     description:
       'Shown on the homepage "Upcoming Events" section (soonest 4) and the full /events page (all upcoming events).',
