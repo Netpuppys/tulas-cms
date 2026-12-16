@@ -1,5 +1,7 @@
 import type { CollectionAfterReadHook, Where } from 'payload'
 
+import { categoryWhere } from './eventCategories'
+
 export type EventSharing = Record<string, string[]>
 
 export const ALL_COURSES = 'all'
@@ -19,7 +21,7 @@ export const addSharedEvents: CollectionAfterReadHook = async ({ doc, req }) => 
     .filter(([, targets]) => targets.includes(String(doc.id)))
     .map(([key]) => {
       const [category, school, course] = key.split('|')
-      const and: Where[] = [{ category: { equals: category } }, { school: { equals: school } }]
+      const and: Where[] = [categoryWhere(category), { school: { equals: school } }]
       if (course !== ALL_COURSES) and.push({ course: { equals: course } })
       return { and }
     })

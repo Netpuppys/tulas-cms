@@ -4,7 +4,12 @@ import { toast, useConfig, useListQuery } from '@payloadcms/ui'
 import type { Where } from 'payload'
 import React, { useEffect, useState } from 'react'
 
-import { EVENT_CATEGORIES } from '../lib/eventCategories'
+import {
+  categoryOf,
+  categoryWhere,
+  EVENT_CATEGORIES,
+  NO_CATEGORY,
+} from '../lib/eventCategories'
 import { ALL_COURSES, type EventSharing, shareKey } from '../lib/eventSharingHooks'
 import { SCHOOL_OPTIONS } from '../lib/schools'
 
@@ -30,11 +35,10 @@ const styles = {
 } satisfies Record<string, React.CSSProperties>
 
 type CoursePage = { id: string; title: string; navLabel?: string; department?: string; level?: string }
-type EventRow = { category?: string | null; school?: string; course?: (string | { id: string })[] }
+type EventRow = { category?: string | null; eventScope?: string; school?: string; course?: (string | { id: string })[] }
 
-// Events saved without a category get a card of their own, so none are hidden.
-const NONE = 'none'
-const CATEGORIES = [...EVENT_CATEGORIES, { value: NONE, label: 'No category' }]
+// Uncategorised events that no category covers get a card of their own.
+const CATEGORIES = [...EVENT_CATEGORIES, { value: NO_CATEGORY, label: 'No category' }]
 
 const nameOf = (page: CoursePage) => page.navLabel || page.title
 
@@ -43,11 +47,13 @@ function readFilter(where: Where | undefined) {
   const clauses = (where?.or?.[0]?.and ?? (where ? [where] : [])) as Where[]
   const find = (field: string) =>
     clauses.find((clause) => clause[field])?.[field] as
-      | { equals?: string; exists?: boolean | string }
+      | { equals?: string }
       | undefined
-  const category = find('category')
+  // The category clause is the `or` group built by categoryWhere.
+  const first = clauses.find((clause) => clause.or)?.or as Where[] | undefined
+  const category = (first?.[0]?.category as { equals?: string } | undefined)?.equals
   return {
-    type: category && 'exists' in category ? NONE : category?.equals,
+    type: first ? (category ?? NO_CATEGORY) : undefined,
     school: find('school')?.equals,
     course: find('course')?.equals,
   }
@@ -74,7 +80,7 @@ export default function EventCardsFilter() {
       `/courses?where[status][equals]=published&limit=500&depth=0&sort=title&joins=false&${select(['title', 'navLabel', 'department', 'level'])}`,
     ).then((json) => setPages(json?.docs ?? []))
     void get(
-      `/events?pagination=false&depth=0&draft=true&${select(['category', 'school', 'course'])}`,
+      `/events?pagination=false&depth=0&draft=true&${select(['category', 'eventScope', 'school', 'course'])}`,
     ).then((json) => json && setEvents(json.docs))
   }, [apiRoute])
 
@@ -82,9 +88,7 @@ export default function EventCardsFilter() {
 
   const select = (nextType: string, nextSchool?: string, nextCourse?: string) => {
     setOpenCard(null)
-    const and: Where[] = [
-      { category: nextType === NONE ? { exists: false } : { equals: nextType } },
-    ]
+    const and: Where[] = [categoryWhere(nextType)]
     if (nextSchool) and.push({ school: { equals: nextSchool } })
     if (nextCourse) and.push({ course: { equals: nextCourse } })
     void refineListData({ where: { or: [{ and }] } })
@@ -93,7 +97,7 @@ export default function EventCardsFilter() {
   const count = (t: string, s?: string, c?: string) =>
     events?.filter(
       (event) =>
-        (t === NONE ? !event.category : event.category === t) &&
+        categoryOf(event) === t &&
         (!s || event.school === s) &&
         (!c || event.course?.some((x) => (typeof x === 'string' ? x : x.id) === c)),
     ).length ?? '…'
@@ -192,7 +196,7 @@ export default function EventCardsFilter() {
 
       <div style={styles.grid}>
         {!type &&
-          CATEGORIES.filter((t) => t.value !== NONE || Number(count(NONE)) > 0).map((t) =>
+          CATEGORIES.filter((t) => t.value !== NO_CATEGORY || Number(count(NO_CATEGORY)) > 0).map((t) =>
             card(t.value, t.label, count(t.value), false, () => select(t.value)),
           )}
 
@@ -210,7 +214,7 @@ export default function EventCardsFilter() {
               count(type, school),
               !course,
               () => select(type, school),
-              type === NONE ? undefined : { key: shareKey(type, school, ALL_COURSES), targets: schoolPages },
+              type === NO_CATEGORY ? undefined : { key: shareKey(type, school, ALL_COURSES), targets: schoolPages },
             )}
             {schoolPages.map((page) =>
               card(
@@ -219,7 +223,7 @@ export default function EventCardsFilter() {
                 count(type, school, page.id),
                 course === page.id,
                 () => select(type, school, page.id),
-                type === NONE
+                type === NO_CATEGORY
                   ? undefined
                   : {
                       key: shareKey(type, school, page.id),
