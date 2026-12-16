@@ -76,7 +76,7 @@ export default function PlacementCourseFilter() {
   }, [apiRoute])
 
   useEffect(() => {
-    const fields = ['title', 'slug', 'navLabel', 'department', 'status', 'placementCourse']
+    const fields = ['title', 'slug', 'navLabel', 'department', 'level', 'status', 'placementCourse']
     const select = fields.map((field) => `select[${field}]=true`).join('&')
     void fetch(`${apiRoute}/courses?limit=500&depth=0&sort=title&joins=false&${select}`, {
       credentials: 'include',
@@ -171,7 +171,7 @@ export default function PlacementCourseFilter() {
       {!query.where && !query.search && <style>{HIDE_TABLE}</style>}
       <div style={styles.grid}>
         {PLACEMENT_COURSE_OPTIONS.map(({ value, label }) => {
-          const others = assignablePages(pages, value)
+          const others = assignablePages(pages, sharing, value)
           const shownIn = others.filter((page) => isShownOn(page, sharing, value))
           const incoming = sharedInto(sharing, value)
           const total = [value, ...incoming].reduce((sum, c) => sum + (counts[c] ?? 0), 0)

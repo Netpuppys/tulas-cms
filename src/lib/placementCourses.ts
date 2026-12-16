@@ -36,6 +36,7 @@ export type CoursePage = {
   slug: string
   navLabel?: string
   department?: string
+  level?: string
   status?: string
   placementCourse?: string | null
 }
@@ -52,6 +53,9 @@ const COURSE_SCHOOL: Record<string, string> = {
   'bsc-agriculture': 'School Of Agriculture',
 }
 
+// Every other placement group is undergraduate.
+const POSTGRADUATE = ['mba', 'mca']
+
 // Course pages that have placements of their own, by page slug. Every other
 // page is a specialisation and shows whichever course is assigned to it.
 const OWN_PLACEMENTS: Record<string, string> = {
@@ -65,19 +69,29 @@ const OWN_PLACEMENTS: Record<string, string> = {
   'bsc-agriculture': 'bsc-agriculture',
 }
 
-/** Course pages of the same school that `course` placements can be shown on. */
-export const assignablePages = (pages: CoursePage[], course: string): CoursePage[] =>
-  pages.filter(
-    (page) =>
-      page.status === 'published' &&
-      page.department === COURSE_SCHOOL[course] &&
-      !(OWN_PLACEMENTS[page.slug] === course && page.placementCourse === course),
-  )
-
 export const isShownOn = (page: CoursePage, sharing: CourseSharing, course: string): boolean => {
   if (page.placementCourse === course) return true
   const own = OWN_PLACEMENTS[page.slug]
   return Boolean(own && page.placementCourse === own && sharing[course]?.includes(own))
+}
+
+/**
+ * Course pages of the same school and level (UG or PG) that `course` placements
+ * can be shown on. A page already ticked stays listed so it can be unticked.
+ */
+export const assignablePages = (
+  pages: CoursePage[],
+  sharing: CourseSharing,
+  course: string,
+): CoursePage[] => {
+  const level = POSTGRADUATE.includes(course) ? 'postgraduate' : 'undergraduate'
+  return pages.filter(
+    (page) =>
+      page.status === 'published' &&
+      page.department === COURSE_SCHOOL[course] &&
+      !(OWN_PLACEMENTS[page.slug] === course && page.placementCourse === course) &&
+      (page.level === level || isShownOn(page, sharing, course)),
+  )
 }
 
 /**
