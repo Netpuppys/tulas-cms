@@ -18,7 +18,6 @@
 // description is left alone unless --force is passed.
 //
 // RUN IT WITH:  npx tsx src/seed-course-seo.ts --dry-run   (preview only)
-//               npx tsx src/seed-course-seo.ts             (write)
 
 import 'dotenv/config'
 import { getPayload } from 'payload'
