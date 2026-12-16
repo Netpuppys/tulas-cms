@@ -113,10 +113,12 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'home-intro': HomeIntro;
+    'event-sharing': EventSharing;
     'placement-sharing': PlacementSharing;
   };
   globalsSelect: {
     'home-intro': HomeIntroSelect<false> | HomeIntroSelect<true>;
+    'event-sharing': EventSharingSelect<false> | EventSharingSelect<true>;
     'placement-sharing': PlacementSharingSelect<false> | PlacementSharingSelect<true>;
   };
   locale: null;
@@ -2019,6 +2021,24 @@ export interface HomeIntro {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-sharing".
+ */
+export interface EventSharing {
+  id: string;
+  pages?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "placement-sharing".
  */
 export interface PlacementSharing {
@@ -2045,6 +2065,16 @@ export interface HomeIntroSelect<T extends boolean = true> {
   intro?: T;
   more?: T;
   credentials?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-sharing_select".
+ */
+export interface EventSharingSelect<T extends boolean = true> {
+  pages?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

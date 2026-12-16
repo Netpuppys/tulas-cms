@@ -19,6 +19,7 @@ import { AcademicNotifications } from './collections/AcademicNotifications'
 import { Events } from './collections/Events'
 import { BlogPosts } from './collections/BlogPosts'
 import { HomeIntro } from './globals/HomeIntro'
+import { EventSharing } from './globals/EventSharing'
 import { PlacementSharing } from './globals/PlacementSharing'
 import { deleteUnusedMediaEndpoint, listUnusedMediaEndpoint } from './endpoints/unusedMedia'
 import { MAX_UPLOAD_BYTES } from './lib/uploadRules'
@@ -66,7 +67,7 @@ admin: {
   },
 },
   collections: [Users, Media, UnusedMedia, Courses, FeeStructures, Articles, Placements, PlacementHero, Trendsetters, AcademicNotifications, Events, BlogPosts],
-  globals: [HomeIntro, PlacementSharing],
+  globals: [HomeIntro, EventSharing, PlacementSharing],
   endpoints: [listUnusedMediaEndpoint, deleteUnusedMediaEndpoint],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
