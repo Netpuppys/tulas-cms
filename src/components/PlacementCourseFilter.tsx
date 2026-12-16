@@ -5,10 +5,13 @@ import type { Where } from 'payload'
 import React, { useEffect, useState } from 'react'
 
 import {
+  assignablePages,
+  type CoursePage,
   type CourseSharing,
+  isShownOn,
   PLACEMENT_COURSE_OPTIONS,
-  sameSchoolCourses,
   sharedInto,
+  toggleAssignment,
 } from '../lib/placementCourses'
 
 const TIERS = [
@@ -34,7 +37,8 @@ const styles = {
   name: { display: 'block', fontWeight: 600, fontSize: 14 },
   sub: { display: 'block', marginTop: 6, fontSize: 12, color: 'var(--theme-elevation-600)' },
   row: { display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 },
-  option: { display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' },
+  option: { display: 'flex', alignItems: 'center', gap: 6, width: '100%', cursor: 'pointer', fontSize: 13 },
+  hint: { fontSize: 12, color: 'var(--theme-elevation-600)' },
   chip: { padding: '6px 14px', borderRadius: 999, cursor: 'pointer', color: 'var(--theme-text)', background: 'var(--theme-elevation-50)', border: '1px solid var(--theme-elevation-150)' },
 } satisfies Record<string, React.CSSProperties>
 
@@ -60,6 +64,7 @@ export default function PlacementCourseFilter() {
   const { query, refineListData } = useListQuery()
   const [counts, setCounts] = useState<Record<string, number>>({})
   const [sharing, setSharing] = useState<CourseSharing>({})
+  const [pages, setPages] = useState<CoursePage[]>([])
   const [openCard, setOpenCard] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const apiRoute = `${config.serverURL ?? ''}${config.routes.api}`
@@ -68,6 +73,16 @@ export default function PlacementCourseFilter() {
     void fetch(`${apiRoute}/globals/placement-sharing`, { credentials: 'include' })
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => setSharing(json?.shares ?? {}))
+  }, [apiRoute])
+
+  useEffect(() => {
+    const fields = ['title', 'slug', 'navLabel', 'department', 'status', 'placementCourse']
+    const select = fields.map((field) => `select[${field}]=true`).join('&')
+    void fetch(`${apiRoute}/courses?limit=500&depth=0&sort=title&joins=false&${select}`, {
+      credentials: 'include',
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => setPages(json?.docs ?? []))
   }, [apiRoute])
 
   useEffect(() => {
@@ -95,28 +110,48 @@ export default function PlacementCourseFilter() {
     void refineListData({ where: { or: [{ and }] } })
   }
 
-  const toggleShare = async (source: string, target: string) => {
-    const current = sharing[source] ?? []
-    const next = {
-      ...sharing,
-      [source]: current.includes(target) ? current.filter((c) => c !== target) : [...current, target],
-    }
-    setSaving(true)
-    const res = await fetch(`${apiRoute}/globals/placement-sharing`, {
-      method: 'POST',
+  const send = async (url: string, method: string, body: object) => {
+    const res = await fetch(`${apiRoute}${url}`, {
+      method,
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ shares: next }),
-    }).catch(() => null)
-    setSaving(false)
-    if (!res?.ok) {
-      toast.error('Could not save. Please try again.')
-      return
+      body: JSON.stringify(body),
+    })
+    if (!res.ok) throw new Error((await res.json().catch(() => null))?.errors?.[0]?.message)
+  }
+
+  const togglePage = async (source: string, page: CoursePage) => {
+    const next = toggleAssignment(page, sharing, source)
+    setSaving(true)
+    try {
+      if (next.placementCourse !== (page.placementCourse ?? null)) {
+        // Saving would also publish any unpublished edits sitting on the page.
+        const draft = await fetch(`${apiRoute}/courses/${page.id}?draft=true&depth=0`, {
+          credentials: 'include',
+        })
+        if (!draft.ok || (await draft.json())._status === 'draft') {
+          toast.error(`${page.title} has unpublished changes. Publish them first, then try again.`)
+          return
+        }
+        await send(`/courses/${page.id}?depth=0`, 'PATCH', {
+          placementCourse: next.placementCourse,
+        })
+        setPages((all) =>
+          all.map((p) => (p.id === page.id ? { ...p, placementCourse: next.placementCourse } : p)),
+        )
+      }
+      if (next.sharing !== sharing) {
+        await send('/globals/placement-sharing', 'POST', { shares: next.sharing })
+        setSharing(next.sharing)
+        if (course) apply(course, tier, next.sharing)
+      }
+      const verb = next.show ? 'now show' : 'no longer show'
+      toast.success(`${courseLabel(source)} placements ${verb} on ${page.title}.`)
+    } catch (err) {
+      toast.error((err instanceof Error && err.message) || 'Could not save. Please try again.')
+    } finally {
+      setSaving(false)
     }
-    setSharing(next)
-    if (course === target) apply(course, tier, next)
-    const verb = next[source].includes(target) ? 'now also show' : 'no longer show'
-    toast.success(`${courseLabel(source)} placements ${verb} in ${courseLabel(target)}.`)
   }
 
   const chip = (key: string, label: string, active: boolean, onClick: () => void) => (
@@ -136,8 +171,8 @@ export default function PlacementCourseFilter() {
       {!query.where && !query.search && <style>{HIDE_TABLE}</style>}
       <div style={styles.grid}>
         {PLACEMENT_COURSE_OPTIONS.map(({ value, label }) => {
-          const others = sameSchoolCourses(value)
-          const shownIn = others.filter((c) => sharing[value]?.includes(c))
+          const others = assignablePages(pages, value)
+          const shownIn = others.filter((page) => isShownOn(page, sharing, value))
           const incoming = sharedInto(sharing, value)
           const total = [value, ...incoming].reduce((sum, c) => sum + (counts[c] ?? 0), 0)
           return (
@@ -154,7 +189,9 @@ export default function PlacementCourseFilter() {
                   {incoming.length > 0 && ` (includes ${incoming.map(courseLabel).join(', ')})`}
                 </span>
                 {shownIn.length > 0 && (
-                  <span style={styles.sub}>Also shown in {shownIn.map(courseLabel).join(', ')}</span>
+                  <span style={styles.sub}>
+                    Also shown on {shownIn.map((page) => page.navLabel || page.title).join(', ')}
+                  </span>
                 )}
               </button>
               {others.length > 0 && (
@@ -163,17 +200,25 @@ export default function PlacementCourseFilter() {
                     setOpenCard(openCard === value ? null : value),
                   )}
                   {openCard === value &&
-                    others.map((target) => (
-                      <label key={target} style={styles.option}>
-                        <input
-                          type="checkbox"
-                          checked={shownIn.includes(target)}
-                          disabled={saving}
-                          onChange={() => void toggleShare(value, target)}
-                        />
-                        {courseLabel(target)}
-                      </label>
-                    ))}
+                    others.map((page) => {
+                      const checked = isShownOn(page, sharing, value)
+                      return (
+                        <label key={page.id} style={styles.option}>
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            disabled={saving}
+                            onChange={() => void togglePage(value, page)}
+                          />
+                          {page.navLabel || page.title}
+                          {!checked && page.placementCourse && (
+                            <span style={styles.hint}>
+                              (shows {courseLabel(page.placementCourse)})
+                            </span>
+                          )}
+                        </label>
+                      )
+                    })}
                 </div>
               )}
             </div>
