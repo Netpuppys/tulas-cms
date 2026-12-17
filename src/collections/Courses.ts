@@ -23,6 +23,9 @@ export const Courses: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'level', 'department', 'slug', 'status', 'updatedAt'],
     group: 'Course Pages',
+    components: {
+      beforeListTable: ['/components/CourseSchoolBrowser#default'],
+    },
   },
   versions: {
     drafts: true,

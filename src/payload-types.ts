@@ -163,6 +163,7 @@ export interface User {
   resetPasswordExpiration?: string | null;
   salt?: string | null;
   hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
   loginAttempts?: number | null;
   lockUntil?: string | null;
   sessions?:
@@ -732,14 +733,22 @@ export interface Event {
    * Which filter on the /events page shows this event. Optional.
    */
   category?:
-    | ('Sports' | 'School' | 'Extra Curricular' | 'Placement' | 'Alumni Talk' | 'Leaders (Fireside Chat)' | 'Artist & Celebs')
+    | (
+        | 'Sports'
+        | 'School'
+        | 'Extra Curricular'
+        | 'Placement'
+        | 'Alumni Talk'
+        | 'Leaders (Fireside Chat)'
+        | 'Artist & Celebs'
+      )
     | null;
   /**
-   * Sports is campus-wide. School, Extra Curricular and Placement scope it to a school, or to specific courses in that school.
+   * School, Extra Curricular and Placement need a school. For Sports it is optional.
    */
   eventScope?: ('non-academic' | 'school' | 'academic' | 'placement') | null;
   /**
-   * Scopes this event to every course in this school, or pick specific courses below to narrow it down further.
+   * Scopes this event to every course in this school, or pick specific courses below to narrow it down further. Leave empty for a campus-wide event.
    */
   school?:
     | (
@@ -1341,6 +1350,7 @@ export interface UsersSelect<T extends boolean = true> {
   resetPasswordExpiration?: T;
   salt?: T;
   hash?: T;
+  resetPasswordRequestedAt?: T;
   loginAttempts?: T;
   lockUntil?: T;
   sessions?:
