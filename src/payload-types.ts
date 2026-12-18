@@ -277,7 +277,10 @@ export interface Course {
     | 'School Of Mass Comm. & Journalism'
     | 'School Of Pharmacy'
     | 'School Of Law'
-    | 'School Of Agriculture';
+    | 'School Of Agriculture'
+    | 'School Of Allied & Health Sciences'
+    | 'School Of Applied Science & Humanities'
+    | 'School Of Hospitality';
   /**
    * Short label shown in the header menu, e.g. "B.Tech CSE". Falls back to the Course title above if left empty.
    */
@@ -759,6 +762,9 @@ export interface Event {
         | 'School Of Pharmacy'
         | 'School Of Law'
         | 'School Of Agriculture'
+        | 'School Of Allied & Health Sciences'
+        | 'School Of Applied Science & Humanities'
+        | 'School Of Hospitality'
       )
     | null;
   /**

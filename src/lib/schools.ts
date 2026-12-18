@@ -12,4 +12,7 @@ export const SCHOOL_OPTIONS = [
   { label: 'School Of Pharmacy', value: 'School Of Pharmacy' },
   { label: 'School Of Law', value: 'School Of Law' },
   { label: 'School Of Agriculture', value: 'School Of Agriculture' },
+  { label: 'School Of Allied & Health Sciences', value: 'School Of Allied & Health Sciences' },
+  { label: 'School Of Applied Science & Humanities', value: 'School Of Applied Science & Humanities' },
+  { label: 'School Of Hospitality', value: 'School Of Hospitality' },
 ] as const
